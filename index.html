@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat Group website</title>
+<meta name="claude:search" content="A multi-page corporate website for a Doha corporate-services firm, with home, services and six service pages, who we serve, how we work, about, insights, careers and contact. Big-consultancy style: navy and gold, full-screen hero carousel, mega menu, page transitions, stacking service cards and scroll effects over Doha and business photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1B2A4A;--deep:#111B31;--n8:#24365C;--gold:#C9A24E;--gold2:#E2C27A;--amber:#B98E3E;--slate:#5B6478;--pale:#F3F4F7;--line:#E3E6EC;
+--f:Jost,"Century Gothic",Calibri,sans-serif;--ar:Tajawal,Arial,sans-serif;--g:max(4.5vw,20px);--max:1360px;--e:cubic-bezier(.2,.75,.15,1);--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--navy);font:400 17px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.04}
+h2{font-size:clamp(36px,4.6vw,68px)}
+h3{font-size:clamp(21px,1.7vw,25px);letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.sec{padding-block:clamp(80px,10vw,150px)}
+.dark{background:var(--deep);color:#fff}
+.kick{display:inline-flex;align-items:center;gap:12px;font:600 14px/1 var(--f);letter-spacing:.02em;color:var(--amber);margin-bottom:24px}
+.kick::before{content:"";width:30px;height:2px;background:var(--gold)}
+.dark .kick{color:var(--gold)}
+.mut{color:var(--slate)}.dark .mut{color:rgba(255,255,255,.7)}
+.lede{font-size:clamp(18px,1.45vw,21px);line-height:1.6}
+.gold{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--gold);color:var(--deep);font:600 16px/1 var(--f);border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .4s var(--e),box-shadow .4s}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;border-radius:inherit;transform:scale(0,1);transform-origin:right;transition:transform .5s var(--e);z-index:-1}
+.btn:hover::before{transform:scale(1,1);transform-origin:left}
+.btn:hover{box-shadow:0 14px 34px -12px rgba(201,162,78,.7)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.line::before{background:#fff}.btn.line:hover{color:var(--deep)}
+.btn.navy{background:var(--navy);color:#fff}.btn.navy::before{background:var(--gold)}.btn.navy:hover{color:var(--deep)}
+.btn svg,.arrowlink svg{width:20px;height:20px;transition:transform .4s var(--e)}
+.btn:hover svg,.arrowlink:hover svg{transform:translateX(4px)}
+.arrowlink{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px}
+.dark .arrowlink{color:#fff}
+.ic{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;background:var(--navy);color:#fff;flex:none;transition:transform .5s var(--e),background .4s,color .4s}
+.ic svg{width:34px;height:34px}
+
+/* header */
+#hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s,transform .5s var(--e)}
+#hd .bar{display:flex;align-items:center;gap:26px;height:86px}
+#hd .logo{height:44px;width:auto}
+#hd .logo.l{display:none}
+#mainnav{display:flex;align-items:center;gap:6px;margin-left:auto}
+#mainnav>a,#mainnav>button{background:none;border:0;cursor:pointer;color:#fff;font:500 15.5px/1 var(--f);padding:14px 14px;border-radius:999px;display:inline-flex;gap:6px;align-items:center;transition:background .3s,color .3s}
+#mainnav>a:hover,#mainnav>button:hover,#mainnav>button[aria-expanded=true]{background:rgba(255,255,255,.1)}
+#mainnav>a.cur{color:var(--gold)}
+#mainnav .chev{width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+#mainnav button[aria-expanded=true] .chev{transform:rotate(225deg) translate(-2px,-1px)}
+#hd .cta{min-height:46px;padding:0 24px;font-size:15px;margin-left:10px}
+#hd.solid{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line),0 14px 30px -24px rgba(17,27,49,.35)}
+#hd.solid .logo.d{display:none}#hd.solid .logo.l{display:block}
+#hd.solid #mainnav>a,#hd.solid #mainnav>button{color:var(--navy)}
+#hd.solid #mainnav>a:hover,#hd.solid #mainnav>button:hover,#hd.solid #mainnav>button[aria-expanded=true]{background:var(--pale)}
+#hd.solid #mainnav>a.cur{color:var(--amber)}
+#hd.hide{transform:translateY(-100%)}
+#burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);cursor:pointer}
+#burger span{display:block;width:20px;height:2px;background:#fff;margin:5px auto;transition:transform .4s}
+#hd.solid #burger{background:var(--pale)}#hd.solid #burger span{background:var(--navy)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--navy);box-shadow:0 40px 60px -30px rgba(17,27,49,.4);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s var(--e),visibility 0s .55s}
+.mega.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .55s var(--e)}
+.mega .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;padding-block:40px 46px}
+.mega .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.mega .list a{display:flex;gap:18px;align-items:center;padding:14px;border-radius:18px;transition:background .3s}
+.mega .list a:hover{background:var(--pale)}
+.mega .list a:hover .ic{background:var(--gold);color:var(--deep)}
+.mega .ic{width:54px;height:54px;border-radius:16px}.mega .ic svg{width:30px;height:30px}
+.mega b{display:block;font-weight:600;font-size:17px}
+.mega small{color:var(--slate);font-size:14.5px}
+.mega .feat{position:relative;border-radius:var(--r);overflow:hidden;min-height:260px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.mega .feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.mega .feat:hover img{transform:scale(1.06)}
+.mega .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(17,27,49,.9))}
+.mega .feat>*:not(img){position:relative;z-index:1}
+.mega .feat h3{margin-bottom:12px}
+@media(max-width:1100px){#mainnav,#hd .cta{display:none}#burger{display:block}}
+#mob{position:fixed;inset:0;z-index:70;background:var(--deep);color:#fff;padding:100px var(--g) 40px;overflow:auto;clip-path:circle(0 at calc(100% - 44px) 43px);visibility:hidden;transition:clip-path .7s var(--e),visibility 0s .7s}
+#mob.open{clip-path:circle(150% at calc(100% - 44px) 43px);visibility:visible;transition:clip-path .7s var(--e)}
+#mob a{display:block;font:600 30px/1.2 var(--f);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+#mob .sub a{font:400 18px/1.3 var(--f);padding:10px 0 10px 18px;color:rgba(255,255,255,.75);border:0}
+#mobx{position:absolute;right:var(--g);top:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
+
+/* curtain */
+#curtain{position:fixed;inset:0;z-index:90;background:var(--deep);display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
+#curtain:not(.in):not(.out){visibility:hidden}
+#curtain svg{width:90px;opacity:0;transform:scale(.6) rotate(-30deg);transition:opacity .4s,transform .7s var(--e)}
+#curtain.in{transform:translateY(0);transition:transform .55s var(--e)}
+#curtain.in svg{opacity:1;transform:none}
+#curtain.out{transform:translateY(-100%);transition:transform .7s var(--e)}
+
+/* headline word reveal */
+.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rv .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--e);transition-delay:calc(var(--i)*55ms + .1s)}
+.rv.on .w>span{transform:none}
+.up{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform 1s var(--e)}
+.up.on{opacity:1;transform:none}
+.zoom{overflow:hidden}
+.zoom img{transform:scale(1.18);transition:transform 1.8s var(--e)}
+.zoom.on img{transform:scale(1)}
+
+/* hero carousel */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--deep);color:#fff}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.slide.cur{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.slide.cur img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1.02)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,49,.92),rgba(17,27,49,.62) 45%,rgba(17,27,49,.15)),linear-gradient(0deg,rgba(17,27,49,.85),transparent 45%)}
+.slide .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px;padding-bottom:150px}
+.slide .tag{font:600 14px/1 var(--f);color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.slide .tag::before{content:"";width:30px;height:2px;background:var(--gold)}
+.slide h1{font-size:clamp(46px,7vw,112px);font-weight:600;letter-spacing:-.035em;line-height:.98;max-width:11.5em}
+.slide p{max-width:34em;color:rgba(255,255,255,.82);margin:30px 0 36px}
+.slide .acts{display:flex;flex-wrap:wrap;gap:14px}
+.slide .acts,.slide p,.slide .tag{opacity:0;transform:translateY(20px);transition:opacity .8s var(--e) .55s,transform .9s var(--e) .55s}
+.slide.cur.on .acts,.slide.cur.on p,.slide.cur.on .tag{opacity:1;transform:none}
+.tabsH{position:absolute;left:0;right:0;bottom:0;z-index:3;border-top:1px solid rgba(255,255,255,.14)}
+.tabsH .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabsH button{all:unset;cursor:pointer;padding:24px 20px 30px 0;position:relative;color:rgba(255,255,255,.55);font:500 15px/1.35 var(--f);transition:color .3s}
+.tabsH button:focus-visible{outline:2px solid var(--gold)}
+.tabsH button b{display:block;font:600 13px/1 var(--f);color:var(--gold);margin-bottom:8px}
+.tabsH button.cur{color:#fff}
+.tabsH button i{position:absolute;left:0;right:20px;top:-1px;height:2px;background:rgba(255,255,255,.0)}
+.tabsH button i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.tabsH button.cur i::after{animation:prog 7s linear forwards}
+#hero.paused .tabsH button.cur i::after{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.scrollcue{position:absolute;right:var(--g);bottom:120px;z-index:3;writing-mode:vertical-rl;font:500 13px/1 var(--f);letter-spacing:.2em;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:14px}
+.scrollcue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.tabsH .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tabsH button{font-size:0;padding:20px 0}.tabsH button b{font-size:12px;margin:0}.tabsH button i{right:0}.scrollcue{display:none}.slide .wrap{padding-bottom:110px}}
+
+/* statement fill */
+.statement{font:600 clamp(30px,4.3vw,64px)/1.14 var(--f);letter-spacing:-.025em;max-width:22em}
+.statement span{opacity:.14;transition:opacity .25s}
+.statement span.lit{opacity:1}
+.statement span.g{color:var(--gold)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums div{padding:40px 30px 0 0}
+.nums div+div{padding-left:30px;border-left:1px solid var(--line)}
+.nums b{display:block;font:600 clamp(56px,6.5vw,104px)/1 var(--f);letter-spacing:-.04em;color:var(--navy)}
+.nums b sup{font-size:.4em;color:var(--gold);vertical-align:top;margin-left:4px}
+.nums span{display:block;margin-top:14px;color:var(--slate);max-width:14em}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0;padding-left:0}}
+
+/* stacking services */
+.stackwrap{margin-top:70px;display:grid;gap:30px}
+.scard{position:sticky;top:calc(110px + var(--i)*18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(560px,72vh);border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;transform-origin:center top;box-shadow:0 -20px 50px -30px rgba(0,0,0,.5)}
+.scard .im{position:relative;overflow:hidden}
+.scard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.scard:hover .im img{transform:scale(1.05)}
+.scard .tx{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column}
+.scard .no{font:600 15px/1 var(--f);color:var(--gold);margin-bottom:auto;display:flex;justify-content:space-between;align-items:center}
+.scard .ic{background:rgba(255,255,255,.08)}
+.scard h3{font-size:clamp(30px,3.2vw,48px);letter-spacing:-.03em;margin:40px 0 12px}
+.scard .mo{color:var(--gold2);font-size:19px;margin-bottom:22px}
+.scard ul{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px}
+.scard li{font-size:14.5px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+.scard .shade{position:absolute;inset:0;background:#000;opacity:var(--d,0);pointer-events:none}
+.scard:nth-child(even){background:#fff;color:var(--navy);border:1px solid var(--line)}
+.scard:nth-child(even) .mo{color:var(--amber)}
+.scard:nth-child(even) li{background:var(--pale)}
+.scard:nth-child(even) .ic{background:var(--navy)}
+.scard .arrowlink{color:#fff;align-self:flex-start}
+.scard:nth-child(even) .arrowlink{color:var(--navy)}
+@media(max-width:860px){.scard{grid-template-columns:1fr;position:relative;top:auto}.scard .im{min-height:240px}}
+
+/* expanding panels */
+.panels{display:flex;gap:14px;height:560px;margin-top:60px}
+.panel{position:relative;flex:1;border-radius:var(--r);overflow:hidden;color:#fff;transition:flex 1s var(--e);cursor:pointer;display:block}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,27,49,.1),rgba(17,27,49,.92))}
+.panel .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:30px}
+.panel h3{font-size:clamp(22px,1.9vw,30px)}
+.panel p{max-height:0;opacity:0;overflow:hidden;margin:0;color:rgba(255,255,255,.8);transition:max-height .8s var(--e),opacity .6s,margin .6s}
+.panel .ic{width:52px;height:52px;border-radius:15px;background:var(--gold);color:var(--deep);margin-bottom:18px}
+.panel .ic svg{width:28px;height:28px}
+.panel.on{flex:2.6}
+.panel.on p{max-height:200px;opacity:1;margin-top:12px}
+.panel.on img{transform:scale(1.05)}
+@media(max-width:860px){.panels{flex-direction:column;height:auto}.panel{min-height:280px}.panel p{max-height:none;opacity:1;margin-top:10px}}
+
+/* marquee */
+.marq{overflow:hidden;padding-block:34px;border-block:1px solid var(--line);white-space:nowrap}
+.marq .t{display:inline-flex;gap:50px;animation:mq 40s linear infinite;font:600 clamp(40px,5.5vw,84px)/1 var(--f);letter-spacing:-.03em}
+.marq .t span{display:inline-flex;align-items:center;gap:50px;color:transparent;-webkit-text-stroke:1.2px var(--navy)}
+.marq .t span:nth-child(odd){color:var(--navy);-webkit-text-stroke:0}
+.marq .t span::after{content:"";width:18px;height:18px;background:var(--gold);border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* insights carousel */
+.ihead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.navbtns{display:flex;gap:10px}
+.navbtns button{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.navbtns button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.navbtns svg{width:22px;height:22px}
+.navbtns button:first-child svg{transform:scaleX(-1)}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:50px;padding-bottom:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.icard{flex:0 0 min(440px,82vw);scroll-snap-align:start;display:block}
+.icard .zoom{border-radius:var(--r);aspect-ratio:4/3;position:relative}
+.icard .zoom img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 1.2s var(--e)}
+.icard:hover .zoom img{transform:scale(1.07)}
+.icard .tg{position:absolute;left:18px;top:18px;background:#fff;color:var(--navy);font:600 13px/1 var(--f);padding:9px 14px;border-radius:999px}
+.icard h3{margin:22px 0 10px;transition:color .3s}
+.icard:hover h3{color:var(--amber)}
+.icard p{color:var(--slate);margin:0}
+
+/* cta band */
+.ctaband{position:relative;overflow:hidden;color:#fff;border-radius:32px;margin-inline:var(--g)}
+.ctaband img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover}
+.ctaband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,49,.95),rgba(17,27,49,.4))}
+.ctaband .in{position:relative;z-index:1;padding:clamp(60px,9vw,130px) clamp(28px,6vw,90px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}
+.ctaband h2{max-width:12em}
+
+/* page hero */
+.phero{position:relative;min-height:78svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.2s var(--e)}
+.phero.on>img{transform:scale(1)}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,49,.92),rgba(17,27,49,.35)),linear-gradient(0deg,rgba(17,27,49,.8),transparent 50%)}
+.phero .wrap{position:relative;z-index:1;width:100%;padding-top:150px;padding-bottom:clamp(50px,7vw,90px)}
+.crumb{display:flex;gap:10px;font:500 14px/1 var(--f);color:rgba(255,255,255,.65);margin-bottom:26px;flex-wrap:wrap}
+.crumb a:hover{color:var(--gold)}
+.phero h1{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.035em;line-height:.98;max-width:12em}
+.phero p{max-width:36em;color:rgba(255,255,255,.82);margin:28px 0 0}
+
+/* generic grids */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;background:#fff;transition:transform .5s var(--e),box-shadow .5s,border-color .5s;position:relative;overflow:hidden}
+.box:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(17,27,49,.4);border-color:transparent}
+.box:hover .ic{background:var(--gold);color:var(--deep);transform:rotate(-8deg)}
+.box h3{margin:24px 0 10px}
+.box p{margin:0;color:var(--slate);font-size:16px}
+.dark .box{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.dark .box p{color:rgba(255,255,255,.68)}
+.dark .box .ic{background:var(--gold);color:var(--deep)}
+.imgr{border-radius:28px;overflow:hidden;position:relative}
+.imgr img{width:100%;height:100%;object-fit:cover}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.g4,.g3{grid-template-columns:1fr}}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:60px 0 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
+.dark .steps::before{background:rgba(255,255,255,.14)}
+.steps .fill{position:absolute;left:0;top:31px;height:2px;width:calc(var(--p,0)*100%);background:var(--gold)}
+.steps li{position:relative;padding-right:24px}
+.steps .ic{position:relative;z-index:1;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line);transition:background .5s,color .5s,box-shadow .5s}
+.dark .steps .ic{background:var(--deep);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.steps li.on .ic{background:var(--gold);color:var(--deep);box-shadow:0 0 0 8px rgba(201,162,78,.18)}
+.steps .w{display:block;margin:24px 0 8px;font:600 14px/1 var(--f);color:var(--amber)}
+.dark .steps .w{color:var(--gold)}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{font-size:15.5px;margin:0}
+@media(max-width:980px){.steps{grid-template-columns:1fr;gap:30px}.steps::before{left:31px;right:auto;top:0;bottom:0;width:2px;height:auto}.steps .fill{left:31px;top:0;width:2px!important;height:calc(var(--p,0)*100%)}.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:22px;padding:0}.steps li>*:not(.ic){grid-column:2}.steps .ic{grid-row:1/4}.steps .w{margin-top:4px}}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;font:600 20px/1.3 var(--f)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:44px;height:44px;flex:none;border-radius:50%;background:var(--pale);position:relative;transition:background .3s,transform .4s var(--e)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--navy);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+.faq details[open] summary i{background:var(--navy);transform:rotate(180deg)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:var(--gold)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{color:var(--slate);max-width:52em;padding-bottom:24px;margin:0}
+
+/* split rows */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center;padding-block:clamp(50px,6vw,90px)}
+.split:nth-child(even) .imgr{order:2}
+.split .imgr{aspect-ratio:5/4}
+.split h2{font-size:clamp(32px,3.6vw,52px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;font-size:15px;transition:background .3s,border-color .3s,color .3s}
+.chip .ic{width:32px;height:32px;border-radius:50%}.chip .ic svg{width:20px;height:20px}
+a.chip:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+a.chip:hover .ic{background:var(--gold);color:var(--deep)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split:nth-child(even) .imgr{order:0}}
+
+/* rose */
+.rosebox{width:min(100%,520px);margin-inline:auto;cursor:pointer}
+.rosebox svg>g{transition:opacity .5s}
+.rosebox.f svg>g{opacity:.15}.rosebox.f svg>g.hl{opacity:1}
+.rose path{transform-box:view-box;transform-origin:0 0}
+.bloom path{opacity:0;transform:scale(.2) rotate(-30deg)}
+.bloom.on path{opacity:1;transform:none;transition:transform 1.6s var(--e),opacity 1s}
+.bloom.on .ri path{transition-delay:calc(var(--k)*60ms)}
+.bloom.on .rm path{transition-delay:calc(var(--k)*60ms + .45s)}
+.bloom.on .ro path{transition-delay:calc(var(--k)*60ms + .9s)}
+.rings{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:12px}
+.rings button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.05);transition:background .3s}
+.rings button:hover,.rings button.on{background:rgba(201,162,78,.16)}
+.rings button:focus-visible{outline:2px solid var(--gold)}
+.rings b{display:block;font-weight:600}
+.rings small{color:rgba(255,255,255,.7);font-size:15px}
+.rings .dot{width:16px;height:16px;border-radius:50%;flex:none}
+
+/* form */
+.formcard{background:#fff;border-radius:28px;padding:clamp(28px,4vw,50px);box-shadow:0 50px 90px -50px rgba(17,27,49,.45);display:grid;gap:20px;color:var(--navy)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.formcard label{display:grid;gap:8px;font:500 14.5px/1 var(--f)}
+.formcard input,.formcard textarea,.formcard select{font:400 16px/1.4 var(--f);color:var(--navy);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;background:#fff;width:100%;transition:border-color .3s,box-shadow .3s}
+.formcard input:focus,.formcard textarea:focus,.formcard select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,78,.16)}
+.formcard .bad{border-color:#B3261E}
+.formcard textarea{min-height:120px;resize:vertical}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font:500 14.5px/1 var(--f);transition:all .25s}
+.pick input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.pick input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.done-msg{display:none}
+.formcard.sent>*:not(.done-msg){display:none}.formcard.sent .done-msg{display:block}
+@media(max-width:700px){.f2{grid-template-columns:1fr}}
+.tile{display:flex;gap:18px;align-items:center;padding:20px;border-radius:20px;background:var(--pale);transition:background .3s}
+a.tile:hover{background:#E9EBF0}
+.tile small{display:block;color:var(--slate);font-size:14px}
+.tile b{font-weight:600}
+
+/* article */
+.article{max-width:760px;margin:0 auto}
+.article h2{font-size:clamp(26px,2.6vw,34px);margin:50px 0 16px}
+.article p,.article li{font-size:18.5px;line-height:1.75;color:#2F3A55}
+.article ul{padding-left:22px}
+.note{font-size:14.5px;color:var(--slate);background:var(--pale);border-radius:16px;padding:16px 20px;margin-top:40px}
+
+/* jobs */
+.job{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.job h3{transition:color .3s}.job:hover h3{color:var(--amber)}
+@media(max-width:700px){.job{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:clamp(80px,9vw,130px);position:relative;overflow:hidden}
+footer .top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:40px;padding-block:90px 50px}
+footer .lg{width:180px;margin-bottom:24px}
+footer h4{color:#fff;font:600 16px/1 var(--f);letter-spacing:0;margin-bottom:20px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:15.5px}
+footer a:hover{color:var(--gold)}
+footer .big{font:700 clamp(60px,15vw,260px)/.8 var(--f);letter-spacing:-.05em;color:rgba(255,255,255,.04);white-space:nowrap;margin:0 0 -0.12em;padding-left:var(--g);user-select:none}
+footer .base{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-block:28px;font-size:14px}
+footer .ar{font:500 22px/1.4 var(--ar);color:var(--gold);margin-top:14px}
+@media(max-width:980px){footer .top{grid-template-columns:repeat(2,minmax(0,1fr))}footer .top>div:first-child{grid-column:1/-1}}
+
+/* cursor bubble */
+#cur{position:fixed;left:0;top:0;z-index:80;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font:600 14px/1 var(--f);pointer-events:none;transform:scale(0);transition:transform .35s var(--e)}
+#cur.on{transform:scale(1)}
+@media(hover:none){#cur{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv .w>span,.up,.zoom img,.slide img{transform:none!important;opacity:1!important}.bloom path{opacity:1;transform:none}.statement span{opacity:1}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+ <div class="wrap bar">
+  <a href="#home" aria-label="Hayat Group home"><img class="logo d" src="img/logo-dark.svg" alt="Hayat Group"><img class="logo l" src="img/logo-light.svg" alt="Hayat Group"></a>
+  <nav id="mainnav" aria-label="Main">
+   <button id="megaBtn" aria-expanded="false" aria-controls="mega">Services <span class="chev"></span></button>
+   <a href="#clients" data-r="clients">Who we serve</a>
+   <a href="#approach" data-r="approach">How we work</a>
+   <a href="#about" data-r="about">About us</a>
+   <a href="#insights" data-r="insights">Insights</a>
+   <a href="#careers" data-r="careers">Careers</a>
+  </nav>
+  <a class="btn cta" href="#contact">Contact us</a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span></button>
+ </div>
+ <div class="mega" id="mega"><div class="wrap"><div class="list" id="megaList"></div>
+  <a class="feat" href="#contact"><img src="img/pro.jpg" alt=""><span class="kick" style="color:var(--gold);margin-bottom:14px">Getting started</span><h3>Opening a company in Qatar? Start with one conversation.</h3><span class="arrowlink" style="color:#fff">Book a consultation <svg data-i="arrow"></svg></span></a>
+ </div></div>
+</header>
+
+<div id="mob" aria-hidden="true"><button id="mobx" aria-label="Close menu">×</button><div id="mobList"></div></div>
+<div id="curtain" aria-hidden="true"></div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+ <div class="wrap top">
+  <div><img class="lg" src="img/logo-dark.svg" alt="Hayat Group"><p style="max-width:26em">Corporate services in Doha: company formation, PRO and government services, legal, consultancy, visas and corporate support, with one named adviser for every client.</p><p class="ar" lang="ar">مجموعة حياة</p></div>
+  <div><h4>Services</h4><ul id="fsvc"></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#approach">How we work</a></li><li><a href="#clients">Who we serve</a></li><li><a href="#careers">Careers</a></li></ul></div>
+  <div><h4>Insights</h4><ul id="fins"></ul></div>
+  <div><h4>Contact</h4><ul><li>West Bay, Doha, Qatar</li><li><a href="tel:+97440000000">+974 4000 0000</a></li><li><a href="mailto:hello@hayatgroup.qa">hello@hayatgroup.qa</a></li><li>Sunday to Thursday, 8:00 to 17:00</li></ul></div>
+ </div>
+ <div class="big" aria-hidden="true">Hayat Group</div>
+ <div class="wrap base"><span>© 2026 Hayat Group. All rights reserved.</span><span>Sample contact details and roles shown until launch.</span></div>
+</footer>
+
+<script>
+{
+const IC={"calendar": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 11h34v30H7z\"/><path d=\"M7 19h34\"/><path d=\"M16 6v9M32 6v9\"/><path d=\"M20 30h8\" stroke=\"var(--gold)\"/></g>", "arrow": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 24h32\"/><path d=\"M29 13l11 11-11 11\" stroke=\"var(--gold)\"/></g>", "location": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 43S10 30 10 19a14 14 0 0 1 28 0c0 11-14 24-14 24z\"/><path d=\"M24 19m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0\" stroke=\"var(--gold)\"/></g>", "legal": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 9v31\"/><path d=\"M15 41h18\"/><path d=\"M9 14h30\"/><path d=\"M9 14L4 26M9 14l5 12M39 14l-5 12M39 14l5 12\"/><path d=\"M3.5 26h11a5.5 5.5 0 0 1-11 0zM33.5 26h11a5.5 5.5 0 0 1-11 0z\"/><path d=\"M24 6.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0\" stroke=\"var(--gold)\"/></g>", "chat": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9h36v24H22l-9 8v-8H6z\"/><path d=\"M15 21h18\" stroke=\"var(--gold)\"/></g>", "pro": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 6h15l8 8v28H13z\"/><path d=\"M28 6v8h8\"/><path d=\"M18 20h12M18 26h12M18 32h5\"/><path d=\"M31 32m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0\" stroke=\"var(--gold)\"/><path d=\"M28.5 36.5L27 43l4-2 4 2-1.5-6.5\" stroke=\"var(--gold)\"/></g>", "document": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6h17l8 8v28H12z\"/><path d=\"M29 6v8h8\"/><path d=\"M17 22h15M17 28h15\"/><path d=\"M17 34h9\" stroke=\"var(--gold)\"/></g>", "support": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 16h34v24H7z\"/><path d=\"M18 16v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4\"/><path d=\"M7 25h13M28 25h13\"/><path d=\"M20 22h8v7h-8z\" stroke=\"var(--gold)\"/></g>", "people": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 18m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0\"/><path d=\"M5 40c0-7 5-12 12-12s12 5 12 12\"/><path d=\"M33 18m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0\" stroke=\"var(--gold)\"/><path d=\"M32 28c6 0 11 5 11 12\" stroke=\"var(--gold)\"/></g>", "star": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 5l5.6 12 13 1.5-9.7 8.8 2.7 12.8L24 33.6l-11.6 6.5 2.7-12.8-9.7-8.8 13-1.5z\"/></g>", "clock": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 24m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0\"/><path d=\"M24 13v11l7 5\" stroke=\"var(--gold)\"/></g>", "phone": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 7l-6 1c-2 0-3 2-3 4 1 15 13 27 28 28 2 0 4-1 4-3l1-6-8-4-4 4c-5-2-9-6-11-11l4-4z\"/></g>", "check": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 24m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0\"/><path d=\"M16 24.5l5.5 5.5L33 18\" stroke=\"var(--gold)\"/></g>", "idcard": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 11h38v26H5z\"/><path d=\"M24 21h13M24 27h9\"/><path d=\"M15 22m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0\" stroke=\"var(--gold)\"/><path d=\"M9 32c1-3 3-4 6-4s5 1 6 4\" stroke=\"var(--gold)\"/></g>", "shield": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z\"/><path d=\"M17 24l5 5 9-10\" stroke=\"var(--gold)\"/></g>", "visa": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6h22a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H12z\"/><path d=\"M18 35h12\"/><path d=\"M23.5 20m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0\" stroke=\"var(--gold)\"/><path d=\"M16.5 20h14M23.5 13c-3 4-3 10 0 14c3-4 3-10 0-14\" stroke=\"var(--gold)\"/></g>", "web": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 24m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0\"/><path d=\"M6 24h36\"/><path d=\"M24 6c-6 6-6 30 0 36c6-6 6-30 0-36\" stroke=\"var(--gold)\"/></g>", "bank": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18L24 7l18 11z\"/><path d=\"M6 41h36\"/><path d=\"M11 22v15M19 22v15M29 22v15M37 22v15\"/><path d=\"M24 13.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0\" stroke=\"var(--gold)\"/></g>", "consultancy": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 24m-17 0a17 17 0 1 0 34 0a17 17 0 1 0-34 0\"/><path d=\"M24 4v4M24 40v4M4 24h4M40 24h4\"/><path d=\"M31 17l-4.5 9.5L17 31l4.5-9.5z\" stroke=\"var(--gold)\"/></g>", "formation": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 42V15l13-7 13 7v27\"/><path d=\"M6 42h36\"/><path d=\"M17 20h3M28 20h3M17 27h3M28 27h3\"/><path d=\"M20.5 42v-8a3.5 3.5 0 0 1 7 0v8\" stroke=\"var(--gold)\"/></g>", "stamp": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 37h32v5H8z\"/><path d=\"M12 37v-6h24v6\"/><path d=\"M20 31v-8a7 7 0 1 1 8 0v8\" stroke=\"var(--gold)\"/></g>", "mail": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 11h36v26H6z\"/><path d=\"M6 12l18 14 18-14\" stroke=\"var(--gold)\"/></g>", "translate": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 8h24v16H15l-6 5v-5H5z\"/><path d=\"M33 18h10v16h-4v5l-6-5H21v-6\" stroke=\"var(--gold)\"/><path d=\"M12 19l5-9 5 9M13.8 16h6.4\" stroke=\"var(--gold)\"/></g>"};
+const ic=n=>`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[n]||''}</svg>`;
+const icb=n=>`<span class="ic">${ic(n)}</span>`;
+const AR=`<svg data-i="arrow"></svg>`;
+
+const S=[
+ {s:'company-formation',i:'formation',img:'katara',n:'Company Formation',m:'From the first idea to an open door.',
+  intro:'We choose the right structure and activity with you, then carry the file from trade name to your first bank account, so you can open with everything in order.',
+  inc:[['consultancy','Structure and activity','The legal form and licensed activities that fit your plans and ownership.'],['stamp','Trade name','Name checks and reservation, so the name is yours before you invest further.'],['document','CR and trade licence','Commercial Registration and trade licence, filed and followed to approval.'],['idcard','Establishment card','The card that lets your company sponsor people and deal with government.'],['bank','Bank account','Introductions and paperwork for your corporate bank account.'],['location','Registered address','Options for the address your licence needs.']],
+  faq:[['Can a foreign investor own 100% of a company in Qatar?','In many sectors, yes, with approval from the Ministry of Commerce and Industry. Rules depend on the activity, so we check yours first and tell you exactly what applies before you commit.'],['How long does a new company take?','For a typical company, about 90 days from first meeting to open door. Government timings vary, so your written timeline sets the real dates.'],['What do you need from me to start?','Usually passport copies of shareholders and managers, your chosen activity and a few name options. We send a precise list on Day 3.']]},
+ {s:'pro-government-services',i:'pro',img:'pro',n:'PRO & Government Services',m:'Every ministry visit, handled for you.',
+  intro:'Our PRO team files, queues and follows up across ministries and government portals, so your people stay at work and your licences never lapse.',
+  inc:[['stamp','Government transactions','Submissions and follow-up with ministries and authorities on your behalf.'],['calendar','Renewals','Licences, establishment cards and permits renewed before they expire.'],['idcard','Work permits','Permits for the people you hire, prepared and tracked.'],['document','Company amendments','Changes to activities, partners, managers or capital, registered properly.']],
+  faq:[['What does a PRO do?','A Public Relations Officer handles a company’s government transactions: filings, renewals, permits and approvals. We act as yours, so you do not need to hire one full-time.'],['Can you take over renewals for an existing company?','Yes. We review your licences and cards, put every expiry date in your compliance calendar, and handle each renewal before it is due.']]},
+ {s:'legal-services',i:'legal',img:'signing',n:'Legal Services',m:'Legal care that protects what you build.',
+  intro:'Contracts, articles of association and powers of attorney, drafted in plain language and checked carefully, with disputes handled through licensed partner firms.',
+  inc:[['document','Contracts','Commercial, employment and service agreements drafted and reviewed.'],['legal','Articles of association','The founding documents that set out how your company is owned and run.'],['stamp','Powers of attorney','Drafted, translated and notarised so others can act for you.'],['shield','Disputes','Handled through licensed partner law firms when a matter needs representation.']],
+  faq:[['Do you represent clients in court?','Court representation is handled by licensed partner law firms. We coordinate with them so you keep one point of contact.'],['Can you translate legal documents?','Yes, through legal translation as part of our corporate support service.']]},
+ {s:'business-consultancy',i:'consultancy',img:'meeting',n:'Business Consultancy',m:'Clear advice before every big decision.',
+  intro:'Before you commit money, we test the plan with you: the market, the numbers, the right shareholding and what compliance will ask of you.',
+  inc:[['web','Market entry','How to enter Qatar: structure, licensing route and first steps.'],['document','Feasibility and business plans','Plans and studies that banks, partners and authorities can rely on.'],['people','Structure and shareholding','Ownership and management set up to suit you now and later.'],['check','Compliance checks','What your company must do, and when, to stay in good standing.']],
+  faq:[['Do I need a business plan to open a company?','Not always, but some activities, banks and partners ask for one. We tell you early if yours will.'],['Can you advise before I decide to come to Qatar?','Yes. Many clients start with a consultancy conversation before any filing begins.']]},
+ {s:'visa-immigration',i:'visa',img:'airport',n:'Visa & Immigration',m:'The morning your family lands in Doha.',
+  intro:'Work and residence permits, family and visit visas, medicals and fingerprints, arranged in the right order so the people who matter arrive on time.',
+  inc:[['visa','Work and residence permits','For you and the people your company brings to Qatar.'],['people','Family and visit visas','Bringing spouses, children and parents to join you.'],['check','Medicals and fingerprints','Appointments booked and the steps explained in advance.'],['calendar','Renewals','Residence permits renewed on time, every time.']],
+  faq:[['Can I sponsor my family?','Usually, if you meet the salary and other requirements in force at the time. We check your situation first and tell you what you need.'],['How long do residence permits take?','It depends on the case and the authorities’ timings. Your written timeline shows the expected dates for each person.']]},
+ {s:'corporate-support',i:'support',img:'documents',n:'Corporate Support',m:'The details that keep a company running.',
+  intro:'The quiet work behind a healthy company: attestation, legal translation, bank liaison, a registered address and a calendar that remembers every deadline for you.',
+  inc:[['stamp','Attestation','Documents certified so they are accepted in Qatar.'],['translate','Legal translation','Arabic and English translation of official documents.'],['bank','Bank liaison','Help with account opening and ongoing bank requests.'],['location','Registered address','An address for your licence and official mail.'],['calendar','Compliance calendar','Every expiry and filing date tracked, with reminders before they fall due.']],
+  faq:[['What is document attestation?','Attestation is the chain of certification that makes a document issued in one country valid in another. We tell you which stamps each document needs and arrange them.'],['Can you handle support for a company you did not set up?','Yes. We take over existing companies regularly, starting with a review of their documents and deadlines.']]}
+];
+const W=[
+ {s:'investors',i:'web',img:'towers',h:'International investors',l:'Your Qatar entity, set up properly and looked after.',p:'You may be setting up from another time zone. We act as your hands in Doha: structure, licences, bank account and the people you send, with a weekly update in your inbox.',sv:[0,3,4]},
+ {s:'entrepreneurs',i:'star',img:'entrepreneur',h:'Entrepreneurs and SMEs',l:'Start right. We handle the paperwork, you build the business.',p:'Your first company deserves a calm start. We tell you exactly what it takes, what it costs and how long, then carry the file while you find your first customers.',sv:[0,1,3]},
+ {s:'companies',i:'bank',img:'lattice-towers',h:'Established companies',l:'Your renewals, done before you have to ask.',p:'We keep licences, cards and permits current, register amendments as you grow, and keep a compliance calendar so nothing reaches its deadline unnoticed.',sv:[1,5,2]},
+ {s:'families',i:'people',img:'family',h:'Individuals and families',l:'Bringing your family here is personal. We treat it that way.',p:'Residence permits, family visas, medicals and attestation, arranged in order and explained in plain words, so the move feels like a beginning, not a queue.',sv:[4,5,2]}
+];
+const J=[
+ ['chat','Day 1','We meet','One conversation about what you are building. You meet your named adviser.'],
+ ['document','Day 3','Your plan, in writing','The steps, the documents we need and the fee, agreed before we begin.'],
+ ['stamp','Week 2','The name is yours','Your trade name is reserved.'],
+ ['idcard','Weeks 3 to 6','Licensed','Commercial Registration, trade licence and establishment card, filed and followed.'],
+ ['visa','Weeks 6 to 10','Your people arrive','Work permits and residence visas, ready for the day your family lands.'],
+ ['check','Day 90','Open for business','You are trading. We stay for every renewal after.']
+];
+const PR=[['people','One named adviser','One person who knows your file and answers your call, from the first licence to every renewal after it.'],['calendar','A written timeline','Before we begin: the steps, the documents we need and the dates we are working to, on paper.'],['chat','Weekly updates','Every week until your file is closed, even when nothing has moved. You never have to chase us.'],['document','Fees in writing','You know the full fee before we start. Nothing is added that you did not agree.']];
+const V=[['shield','Care as if it were our own','Every client’s business gets the care we would give our own family’s future.'],['check','Our word holds','What we promise, we deliver on the date we said. If something changes, you hear it from us first.'],['chat','Clarity at every step','Plain words, clear fees, a clear next step. No one should feel lost in a government process.'],['clock','Momentum','A file waiting on our desk is a business waiting to begin.'],['shield','Discretion','Your papers, plans and family details stay with us.']];
+const IN=[
+ {s:'opening-a-company-in-qatar',img:'advice',t:'Guide',h:'Opening a company in Qatar: what to prepare before day one',d:'The decisions and documents that make the first 90 days go smoothly.',
+  b:[['Decide what you will actually do','Your licensed activity shapes everything after it: the legal form, ownership rules and which approvals you need. Write down what the company will sell, to whom and from where before you choose a structure.'],['Gather the basic documents early','Passport copies of shareholders and managers, and for corporate shareholders their own constitutional documents, usually attested. Attestation can take longer than anything else, so start it first.'],['Choose a few trade names','Have three or four options ready. Names that are too generic or that resemble existing names are often refused.'],['Agree the plan in writing','Before any filing, you should know every step, every document and the full fee. That is the first promise we make to every client.']]},
+ {s:'bringing-your-family-to-doha',img:'family',t:'Guide',h:'Bringing your family to Doha: the order of things',d:'Why the sequence of permits, medicals and attestations matters.',
+  b:[['Your own residence comes first','Family sponsorship usually depends on the sponsor’s residence permit being in place, so your own permit is step one.'],['Attest certificates before you travel','Marriage and birth certificates normally need attestation in the country that issued them. Doing it at home is far easier than after you arrive.'],['Then visas, medicals and fingerprints','Once the documents are ready, each family member moves through the steps in turn. A written timeline shows you when each person can expect their permit.']]},
+ {s:'renewals-calendar',img:'desk',t:'Briefing',h:'The renewals calendar: what lapses, and when to act',d:'Licences, cards and permits each have their own clock.',
+  b:[['Every document has its own expiry','Commercial Registration, trade licence, establishment card and each employee’s residence permit all run on separate dates. Missing one can hold up the others.'],['Act before, not on, the due date','Renewals often need supporting documents that are themselves current. Starting early leaves room for the unexpected.'],['Keep one calendar','We keep every client’s dates in one compliance calendar and start each renewal well before it falls due.']]}
+];
+const JOBS=[['Business Setup Adviser','Client services','Full time · West Bay, Doha'],['PRO Officer','Government services','Full time · Doha'],['Legal Translator (Arabic–English)','Corporate support','Full time · Doha'],['Client Coordinator','Operations','Full time · West Bay, Doha']];
+const R=[{c:'ri',col:'#D9A052',h:'The heart',p:'The founder, and the name she gave.'},{c:'rm',col:'#EBCB8F',h:'The second ring',p:'The business she built around it.'},{c:'ro',col:'#F2D594',h:'The outer ring',p:'The people it serves, ring by ring.'}];
+
+let rid=0;
+function rose(cls=''){const u='r'+(rid++);const ring=(c,d,g,o)=>`<g class="${c}">`+[0,1,2,3,4,5].map(k=>`<g transform="rotate(${k*60+o})"><path style="--k:${k}" d="${d}" fill="url(#${u}${g})" stroke="#FFF4DC" stroke-width="2.6" stroke-linejoin="round"/></g>`).join('')+'</g>';
+ return `<svg class="${cls}" viewBox="-103.79 -107.57 207.58 215.14" aria-hidden="true"><defs><radialGradient id="${u}o" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#D6A75A"/><stop offset="1" stop-color="#F2D594"/></radialGradient><radialGradient id="${u}m" cx="0" cy="0" r="82" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#E5BF7E"/><stop offset="1" stop-color="#FBEBCB"/></radialGradient><radialGradient id="${u}i" cx="0" cy="0" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C7843C"/><stop offset="1" stop-color="#EDCB86"/></radialGradient></defs>`+ring('ro','M0 -26A44 44 0 0 1 0 -98A44 44 0 0 1 0 -26Z','o',0)+ring('rm','M0 -10A40 40 0 0 1 0 -82A40 40 0 0 1 0 -10Z','m',30)+ring('ri','M0 0C24 0 37 -24 21 -45C6 -43 -8 -24 0 0Z','i',0)+'</svg>';}
+
+/* headline helper: *word* = gold, words wrapped for reveal */
+function H(t){let i=0;return t.split(' ').map(w=>{const g=/\*/.test(w);w=w.replace(/\*/g,'');return `<span class="w"><span style="--i:${i++}"${g?' class="gold"':''}>${w}</span></span>`}).join(' ')}
+const head=(k,h,p,dark)=>`<span class="kick up">${k}</span><h2 class="rv">${H(h)}</h2>${p?`<p class="lede mut up" style="margin-top:24px;max-width:34em">${p}</p>`:''}`;
+const steps=(arr,dark)=>`<ol class="steps" style="--n:${arr.length}"><span class="fill"></span>${arr.map(j=>`<li>${icb(j[0])}<span class="w">${j[1]}</span><h3>${j[2]}</h3><p class="mut">${j[3]}</p></li>`).join('')}</ol>`;
+const box=(a,cls='')=>`<article class="box up ${cls}">${icb(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></article>`;
+const cta=(h='We look after what you build.',img='corniche')=>`<section style="margin-top:clamp(70px,8vw,120px)"><div class="ctaband"><img data-par src="img/${img}.jpg" alt=""><div class="in"><div><span class="kick" style="color:var(--gold)">Speak to an adviser</span><h2 class="rv">${H(h)}</h2></div><a class="btn" href="#contact">Book a consultation ${AR}</a></div></div></section>`;
+const phero=(img,crumb,h,p)=>`<section class="phero"><img src="img/${img}.jpg" alt=""><div class="wrap"><div class="crumb"><a href="#home">Home</a>${crumb.map(c=>`<span>/</span>${c[1]?`<a href="#${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join('')}</div><h1 class="rv">${H(h)}</h1>${p?`<p class="lede up">${p}</p>`:''}</div></section>`;
+
+/* ---------- views ---------- */
+const V_={};
+V_.home=()=>`
+<section id="hero" aria-label="Highlights">
+ ${[
+  ['hero','Corporate services · Doha','Your business in Qatar, *looked* *after* from day one.','Company formation, PRO and government services, legal support, visas and everything in between. One named adviser handles your file from the first licence to every renewal after it.','#services','Explore our services'],
+  ['pro','PRO & government services','Every ministry visit, *handled* *for* *you.*','Our PRO team files, queues and follows up across ministries and portals, so your people stay at work and your licences never lapse.','#service-pro-government-services','PRO services'],
+  ['airport','Visa & immigration','The morning your family *lands* *in* *Doha.*','Work and residence permits, family visas, medicals and fingerprints, arranged in the right order so the people who matter arrive on time.','#service-visa-immigration','Visa services'],
+  ['katara','Our story','Before it was a company, it was *a* *name.*','Our founder gave this firm her daughter’s name, Hayat, the Arabic word for life. It is the standard we hold every file to.','#about','Read our story']
+ ].map((s,k)=>`<div class="slide${k?'':' cur'}" data-k="${k}"><img src="img/${s[0]}.jpg" alt="" ${k?'loading="lazy"':'fetchpriority="high"'}><div class="wrap"><span class="tag">${s[1]}</span><h1 class="rv">${H(s[2])}</h1><p class="lede">${s[3]}</p><div class="acts"><a class="btn" href="#contact">Book a consultation ${AR}</a><a class="btn line" href="${s[4]}">${s[5]}</a></div></div></div>`).join('')}
+ <div class="tabsH"><div class="wrap">${['Your business in Qatar','Government services','Family visas','Our story'].map((t,k)=>`<button data-k="${k}" class="${k?'':'cur'}" aria-label="Slide ${k+1}: ${t}"><i></i><b>0${k+1}</b>${t}</button>`).join('')}</div></div>
+ <span class="scrollcue">Scroll</span>
+</section>
+
+<section class="sec"><div class="wrap">
+ <span class="kick up">Who we are</span>
+ <p class="statement" data-fill>${'Before it was a company, it was a name. Our founder gave this firm her daughter’s name, ~Hayat, the Arabic word for ~life, and with it a promise: to look after every business as if it were our own.'.split(' ').map(w=>w[0]==='~'?`<span class="g">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ')}</p>
+ <div style="margin-top:40px" class="up"><a class="arrowlink" href="#about">Read our story ${AR}</a></div>
+</div></section>
+
+<section class="wrap"><div class="nums">
+ ${[[6,'','Services under one roof, from formation to renewals'],[1,'','Named adviser who knows your file from start to finish'],[4,'','Promises every client receives in writing'],[90,'','Days, about, from first idea to open door']].map(n=>`<div class="up"><b data-count="${n[0]}">0</b><span>${n[2]}</span></div>`).join('')}
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="ihead"><div>${head('What we do','Six services. One adviser who knows *your* *file.*')}</div><a class="arrowlink up" href="#services">All services ${AR}</a></div>
+ <div class="stackwrap">${S.map((s,k)=>`<a class="scard" style="--i:${k}" href="#service-${s.s}" data-cur><div class="im"><img src="img/${s.img}.jpg" alt="" loading="lazy"></div><div class="tx"><div class="no"><span>0${k+1} / 06</span>${icb(s.i)}</div><h3>${s.n}</h3><p class="mo">${s.m}</p><ul>${s.inc.slice(0,4).map(x=>`<li>${x[1]}</li>`).join('')}</ul><span class="arrowlink">Discover ${AR}</span></div><span class="shade"></span></a>`).join('')}</div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="t">${[0,1].map(()=>S.map(s=>`<span>${s.n}</span>`).join('')).join('')}</div></div>
+
+<section class="sec"><div class="wrap">
+ ${head('Who we serve','Four kinds of clients, one standard of *care.*','Whether you are entering Qatar from abroad or renewing a licence across town, you get the same named adviser and the same written promises.')}
+ <div class="panels">${W.map((w,k)=>`<a class="panel${k?'':' on'}" href="#clients" data-cur><img src="img/${w.img}.jpg" alt="" loading="lazy"><div class="in">${icb(w.i)}<h3>${w.h}</h3><p>${w.l}</p></div></a>`).join('')}</div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+ <div class="ihead"><div>${head('How we work','From first idea to open door in about *90* *days.*','A typical new company setup. You see every step in writing before we begin.')}</div><a class="arrowlink up" href="#approach">Our approach ${AR}</a></div>
+ ${steps(J)}
+ <p class="mut" style="font-size:14px;margin-top:40px">Illustrative. Government timings vary; your written timeline sets the real dates.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="ihead"><div>${head('Insights','Guides for doing business *in* *Qatar.*')}</div><div class="navbtns"><button data-rail="-1" aria-label="Previous">${ic('arrow')}</button><button data-rail="1" aria-label="Next">${ic('arrow')}</button></div></div>
+ <div class="rail" id="rail">${[...IN,...IN.slice(0,1)].map((a,k)=>k<IN.length?`<a class="icard" href="#insight-${a.s}" data-cur><div class="zoom"><img src="img/${a.img}.jpg" alt="" loading="lazy"><span class="tg">${a.t}</span></div><h3>${a.h}</h3><p>${a.d}</p></a>`:`<a class="icard" href="#careers" data-cur><div class="zoom"><img src="img/team.jpg" alt="" loading="lazy"><span class="tg">Careers</span></div><h3>Join a team that keeps its word</h3><p>See open roles in Doha.</p></a>`).join('')}</div>
+</div></section>
+${cta()}`;
+
+V_.services=()=>`${phero('lattice-towers',[['Services']],'Everything your company needs, *under* *one* *roof.*','Six services, delivered by one team in Doha and coordinated by a single named adviser who knows your file.')}
+<section class="sec"><div class="wrap"><div class="g3">${S.map(s=>`<a class="box up" href="#service-${s.s}">${icb(s.i)}<h3>${s.n}</h3><p style="color:var(--amber);font-weight:500;margin-bottom:12px">${s.m}</p><p>${s.intro}</p><span class="arrowlink" style="margin-top:22px">Discover ${AR}</span></a>`).join('')}</div></div></section>
+<section class="sec dark"><div class="wrap two"><div>${head('Why one adviser','One person, *every* *service.*','Most clients need more than one service: a company, then visas, then renewals. With us they never start again with a stranger. Your adviser coordinates every team and answers for all of it.')}<div class="up" style="margin-top:34px"><a class="btn" href="#approach">How we work ${AR}</a></div></div><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/advice.jpg" alt="An adviser reviewing documents with a client" loading="lazy"></div></div></section>
+${cta()}`;
+
+V_.service=s=>{const k=S.indexOf(s);const nx=S[(k+1)%6];return `${phero(s.img,[['Services','services'],[s.n]],s.n.replace(/(\S+)$/,'*$1*'),s.intro)}
+<section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Overview',s.m)}</div><div class="up"><p class="lede mut">${s.intro}</p><p class="mut">Your named adviser leads the work and keeps you informed every week, with every step, document and fee agreed in writing before we begin.</p><div style="margin-top:28px"><a class="btn navy" href="#contact">Talk to an adviser ${AR}</a></div></div></div></section>
+<section class="sec" style="background:var(--pale)"><div class="wrap">${head('What’s included','Everything we *handle* *for* *you.*')}<div class="g3" style="margin-top:56px">${s.inc.map(x=>box(x)).join('')}</div></div></section>
+<section class="sec dark"><div class="wrap">${head('How it works','Four steps, *all* *in* *writing.*')}${steps([['chat','Step 1','We listen','One conversation about what you need. You meet your named adviser.'],['document','Step 2','Your plan in writing','Steps, documents, dates and the full fee, agreed before we start.'],['stamp','Step 3','We do the work','Filings, visits and follow-up, with a weekly update until it is done.'],['check','Step 4','We stay','Renewals and changes handled as your company grows.']])}</div></section>
+<section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Questions','What clients *ask* *us.*')}</div><div class="faq up">${s.faq.map(f=>`<details><summary>${f[0]}<i></i></summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
+<section class="wrap"><a class="split up" href="#service-${nx.s}" style="padding:0;display:grid;border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;gap:0" data-cur><div class="imgr" style="border-radius:0;aspect-ratio:16/9"><img src="img/${nx.img}.jpg" alt="" loading="lazy"></div><div style="padding:clamp(28px,4vw,56px)"><span class="kick" style="color:var(--gold)">Next service</span><h2 style="font-size:clamp(30px,3.4vw,50px)">${nx.n}</h2><p style="color:rgba(255,255,255,.75);margin:14px 0 26px">${nx.m}</p><span class="arrowlink" style="color:#fff">Discover ${AR}</span></div></a></section>
+${cta()}`};
+
+V_.clients=()=>`${phero('towers',[['Who we serve']],'Four kinds of clients, one standard of *care.*','Different starting points, the same promise: one named adviser, a written timeline, weekly updates and fees agreed in writing.')}
+<section class="wrap">${W.map(w=>`<div class="split" id="c-${w.s}"><div class="imgr zoom up"><img src="img/${w.img}.jpg" alt="" loading="lazy"></div><div>${icb(w.i)}<span class="kick up" style="display:flex;margin-top:26px">${w.h}</span><h2 class="rv">${H(w.l)}</h2><p class="lede mut up" style="margin-top:20px">${w.p}</p><div class="chips up">${w.sv.map(j=>`<a class="chip" href="#service-${S[j].s}">${icb(S[j].i)}${S[j].n}</a>`).join('')}</div></div></div>`).join('')}</section>
+${cta()}`;
+
+V_.approach=()=>`${phero('meeting',[['How we work']],'What we promise, we *put* *in* *writing.*','A clear process, four written promises and one adviser who answers for all of it.')}
+<section class="sec"><div class="wrap">${head('Our promises','Four promises, *kept* *in* *writing.*')}<div class="g4" style="margin-top:56px">${PR.map(p=>box(p)).join('')}</div></div></section>
+<section class="sec dark"><div class="wrap">${head('The first 90 days','From first idea to *open* *door.*','A typical new company setup, step by step.')}${steps(J)}<p class="mut" style="font-size:14px;margin-top:40px">Illustrative. Government timings vary; your written timeline sets the real dates.</p></div></section>
+<section class="sec"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/letter.jpg" alt="A fountain pen resting on a handwritten page" loading="lazy"></div><div>${head('Every week','You never have to *chase* *us.*','Every week until your file is closed, your adviser sends a short written update: what moved, what is next and anything we need from you. Even when nothing has moved, you hear from us.')}<ul class="up" style="list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px">${['What moved this week','What happens next, and when','Anything we need from you'].map(t=>`<li style="display:flex;gap:14px;align-items:center;font-weight:500"><span class="ic" style="width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--deep)">${ic('check')}</span>${t}</li>`).join('')}</ul></div></div></section>
+${cta()}`;
+
+V_.about=()=>`${phero('lobby',[['About us']],'Before it was a company, it was *a* *name.*','The story behind Hayat Group, and the promise that comes with it.')}
+<section class="sec"><div class="wrap"><span class="kick up">Our story</span><p class="statement" data-fill>${'When our founder set out to build a business in Doha, she could have chosen any name. She crossed out the usual ones and wrote her daughter’s name instead: ~Hayat. In Arabic it means ~life.'.split(' ').map(w=>w[0]==='~'?`<span class="g">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ')}</p></div></section>
+<section class="sec dark"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/family.jpg" alt="A mother and her young daughter walking hand in hand" loading="lazy"></div><div><span class="kick up">A note from our founder</span><blockquote class="rv" style="margin:0;font:600 clamp(28px,3vw,44px)/1.15 var(--f);letter-spacing:-.02em">${H('“You don’t put your child’s name on something you are prepared to treat *carelessly.*”')}</blockquote><div class="up" style="margin-top:34px;color:rgba(255,255,255,.75)"><p>When you open a company, you trust someone with more than paperwork. You trust them with your savings, your plans and, often, your family’s next few years.</p><p>I put my daughter’s name on this company so that none of us would ever forget that. Every file that comes through our door is somebody’s hope. We will look after yours.</p><p style="color:var(--gold);font-weight:600;margin-top:24px">Founder, Hayat Group</p></div></div></div></section>
+<section class="sec"><div class="wrap two"><div>${head('The word for life','Hayat means *life.*','In Arabic, hayat is the first breath, the first step, everything that grows. Every company we help to open is a life of its own: somebody’s idea, savings and courage, given a name and a place in the world.')}</div><div class="up" style="text-align:center"><p lang="ar" style="font:700 clamp(110px,16vw,230px)/1 var(--ar);color:var(--gold);margin:0">حياة</p><p class="mut" style="font-weight:500">Hayat · Life</p></div></div></section>
+<section class="sec dark"><div class="wrap two"><div class="rosebox rose bloom" id="bigRose" role="img" aria-label="The Hayat rose: eighteen petals in three rings"></div><div>${head('Our symbol','What the desert makes *beautiful.*','The desert rose is not a flower at all. It is sand and minerals that, over years of wind and water, gather into petals of stone. Our rose opens from the centre in three rings. Choose one.')}<ul class="rings up">${R.map(r=>`<li><button data-c="${r.c}"><span class="dot" style="background:${r.col}"></span><span><b>${r.h}</b><small>${r.p}</small></span></button></li>`).join('')}</ul></div></div></section>
+<section class="sec"><div class="wrap">${head('Our values','Five values in *every* *file.*')}<div class="g3" style="margin-top:56px">${V.map(v=>box(v)).join('')}</div></div></section>
+${cta()}`;
+
+V_.insights=()=>`${phero('advice',[['Insights']],'Guides for doing business *in* *Qatar.*','Practical notes from our advisers on setting up, moving and staying compliant.')}
+<section class="sec"><div class="wrap"><div class="g3">${IN.map(a=>`<a class="icard up" style="flex:none" href="#insight-${a.s}" data-cur><div class="zoom"><img src="img/${a.img}.jpg" alt="" loading="lazy"><span class="tg">${a.t}</span></div><h3>${a.h}</h3><p>${a.d}</p></a>`).join('')}</div></div></section>${cta()}`;
+
+V_.insight=a=>`${phero(a.img,[['Insights','insights'],[a.t]],a.h,a.d)}
+<section class="sec"><div class="wrap"><article class="article">${a.b.map(x=>`<h2 class="rv">${H(x[0])}</h2><p class="up">${x[1]}</p>`).join('')}<p class="note">General guidance only. Rules and timings change; your adviser confirms what applies to your case.</p></article></div></section>
+<section class="wrap"><div class="g3">${IN.filter(x=>x!==a).map(x=>`<a class="icard up" href="#insight-${x.s}" data-cur><div class="zoom"><img src="img/${x.img}.jpg" alt="" loading="lazy"><span class="tg">${x.t}</span></div><h3>${x.h}</h3></a>`).join('')}</div></section>${cta()}`;
+
+V_.careers=()=>`${phero('team',[['Careers']],'Join a team that *keeps* *its* *word.*','We hire people who answer the phone, follow the file through and care how it turns out.')}
+<section class="sec"><div class="wrap two"><div>${head('Life at Hayat','Work that changes *somebody’s* *year.*','Every file we close is a company that opens, a family that arrives or a business that keeps running. Our team sees the difference it makes, week after week.')}</div><div class="imgr zoom up" style="aspect-ratio:4/3"><img src="img/portrait.jpg" alt="A smiling professional in an office" loading="lazy"></div></div></section>
+<section class="sec" style="background:var(--pale)"><div class="wrap">${head('Open roles','Current *opportunities.*')}<div style="margin-top:40px;border-top:1px solid var(--line)">${JOBS.map(j=>`<a class="job up" href="#contact"><h3>${j[0]}</h3><span class="mut">${j[1]} · ${j[2]}</span><span class="arrowlink">Apply ${AR}</span></a>`).join('')}</div><p class="mut" style="font-size:14px;margin-top:20px">Sample roles shown until launch.</p></div></section>${cta('Ready to look after what others build?','skyline')}`;
+
+V_.contact=()=>`${phero('lobby',[['Contact']],'Tell us what *you* *are* *building.*','One conversation is enough to start. Within three days you will have your plan, the documents we need and the full fee, in writing.')}
+<section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Get in touch','We reply within *one* *working* *day.*')}<div class="up" style="display:grid;gap:12px;margin-top:36px">
+ <a class="tile" href="tel:+97440000000">${icb('phone')}<span><small>Call us</small><b>+974 4000 0000</b></span></a>
+ <a class="tile" href="mailto:hello@hayatgroup.qa">${icb('mail')}<span><small>Email</small><b>hello@hayatgroup.qa</b></span></a>
+ <div class="tile">${icb('location')}<span><small>Office</small><b>West Bay, Doha, Qatar</b></span></div>
+ <div class="tile">${icb('clock')}<span><small>Working hours</small><b>Sunday to Thursday, 8:00 to 17:00</b></span></div></div></div>
+ <form class="formcard up" id="form" novalidate><h3 style="font-size:28px">Book a free consultation</h3>
+  <div class="f2"><label for="fn">Full name<input id="fn" autocomplete="name"></label><label for="fe">Email<input id="fe" type="email" autocomplete="email"></label></div>
+  <div class="f2"><label for="fp">Phone<input id="fp" type="tel" autocomplete="tel"></label><label for="fw">I am<select id="fw">${W.map(w=>`<option>${w.h.replace(/s$/,'').replace('Individuals and families','An individual or family')}</option>`).join('')}</select></label></div>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500;font-size:14.5px;margin-bottom:12px">How can we help?</legend><div class="pick">${S.map((s,k)=>`<label for="p${k}"><input type="checkbox" id="p${k}"><span>${s.n}</span></label>`).join('')}</div></fieldset>
+  <label for="fm">Tell us about your plans<textarea id="fm" placeholder="For example: we are opening a trading company in Doha next quarter."></textarea></label>
+  <div><button class="btn navy" type="submit">Send request ${AR}</button></div>
+  <div class="done-msg" role="status">${icb('check')}<h3 style="font-size:28px;margin:22px 0 10px">Thank you, <span id="nm"></span>.</h3><p class="mut">Your request is ready for our team. This preview is not yet connected to email, so please also write to hello@hayatgroup.qa.</p></div>
+ </form></div></section>
+<section class="wrap"><div class="imgr zoom up" style="aspect-ratio:21/8"><img src="img/skyline.jpg" alt="The Doha skyline across the bay" loading="lazy"></div></section>`;
+
+/* ---------- shell ---------- */
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app'),hd=$('#hd'),curtain=$('#curtain');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+curtain.innerHTML=rose();
+$('#megaList').innerHTML=S.map(s=>`<a href="#service-${s.s}">${icb(s.i)}<span><b>${s.n}</b><small>${s.m}</small></span></a>`).join('');
+$('#mobList').innerHTML=`<a href="#home">Home</a><a href="#services">Services</a><div class="sub">${S.map(s=>`<a href="#service-${s.s}">${s.n}</a>`).join('')}</div>`+[['clients','Who we serve'],['approach','How we work'],['about','About us'],['insights','Insights'],['careers','Careers'],['contact','Contact us']].map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');
+$('#fsvc').innerHTML=S.map(s=>`<li><a href="#service-${s.s}">${s.n}</a></li>`).join('');
+$('#fins').innerHTML=IN.map(a=>`<li><a href="#insight-${a.s}">${a.h.split(':')[0]}</a></li>`).join('');
+const fill=()=>$$('svg[data-i]').forEach(s=>{if(!s.dataset.f){s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.innerHTML=IC[s.dataset.i]||'';s.dataset.f=1}});
+
+/* mega + mobile */
+const mega=$('#mega'),mb=$('#megaBtn');let megaT;
+const megaSet=o=>{mega.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);if(o)hd.classList.add('solid');else solidCheck()};
+mb.addEventListener('click',()=>megaSet(!mega.classList.contains('open')));
+[mb,mega].forEach(el=>{el.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){clearTimeout(megaT);megaSet(true)}});el.addEventListener('mouseleave',()=>{megaT=setTimeout(()=>megaSet(false),220)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){megaSet(false);mobSet(false)}});
+const mob=$('#mob'),bg=$('#burger');
+const mobSet=o=>{mob.classList.toggle('open',o);mob.setAttribute('aria-hidden',!o);bg.setAttribute('aria-expanded',o)};
+bg.addEventListener('click',()=>mobSet(true));$('#mobx').addEventListener('click',()=>mobSet(false));
+
+/* router */
+let fx=[],timers=[],obs=[],first=true;
+function view(r){
+ if(r.startsWith('service-')){const s=S.find(x=>'service-'+x.s===r);if(s)return V_.service(s)}
+ if(r.startsWith('insight-')){const a=IN.find(x=>'insight-'+x.s===r);if(a)return V_.insight(a)}
+ return (V_[r]||V_.home)();
+}
+function route(){
+ const r=(location.hash||'#home').slice(1)||'home';
+ megaSet(false);mobSet(false);
+ const go=()=>{
+  timers.forEach(clearInterval);timers=[];obs.forEach(o=>o.disconnect());obs=[];fx=[];
+  app.innerHTML=view(r);fill();window.scrollTo(0,0);
+  $$('#mainnav [data-r]').forEach(a=>a.classList.toggle('cur',r===a.dataset.r||(a.dataset.r==='insights'&&r.startsWith('insight'))));
+  mb.style.color=r.startsWith('service')?'var(--gold)':'';
+  document.title=(r==='home'?'Hayat Group':(app.querySelector('h1')?.textContent.trim()||'Hayat Group')+' · Hayat Group');
+  bind();
+ };
+ if(first||reduce){first=false;go();return}
+ curtain.classList.remove('out');curtain.classList.add('in');
+ setTimeout(()=>{go();curtain.classList.add('out');curtain.classList.remove('in');setTimeout(()=>curtain.classList.remove('out'),750)},560);
+}
+addEventListener('hashchange',route);
+
+/* per-view behaviour */
+function bind(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
+   if(e.target.dataset.count)count(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});obs.push(io);
+ $$('.rv,.up,.zoom,.phero,.bloom,[data-count]',app).forEach(el=>{if(!el.closest('.slide'))io.observe(el)});
+ const ph=app.querySelector('.phero');if(ph)requestAnimationFrame(()=>{ph.classList.add('on');ph.querySelectorAll('.rv,.up').forEach(x=>x.classList.add('on'))});
+ /* hero carousel */
+ const hero=$('#hero');
+ if(hero){const sl=$$('.slide',hero),tb=$$('.tabsH button',hero);let k=0;
+  const show=n=>{sl.forEach((s,j)=>{s.classList.toggle('cur',j===n);s.classList.remove('on');s.querySelector('.rv').classList.remove('on')});tb.forEach((b,j)=>{b.classList.toggle('cur',j===n);const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
+   k=n;requestAnimationFrame(()=>requestAnimationFrame(()=>{sl[n].classList.add('on');sl[n].querySelector('.rv').classList.add('on')}))};
+  show(0);
+  let paused=false;hero.addEventListener('mouseenter',()=>{paused=true;hero.classList.add('paused')});hero.addEventListener('mouseleave',()=>{paused=false;hero.classList.remove('paused')});
+  let t0=Date.now();timers.push(setInterval(()=>{if(paused){t0+=250;return}if(Date.now()-t0>7000&&!reduce){t0=Date.now();show((k+1)%sl.length)}},250));
+  tb.forEach(b=>b.addEventListener('click',()=>{t0=Date.now();show(+b.dataset.k)}));
+ }
+ /* statement fill */
+ $$('[data-fill]',app).forEach(el=>{const ws=$$('span',el);fx.push(vh=>{const r=el.getBoundingClientRect();const p=reduce?1:Math.max(0,Math.min(1,(vh*.82-r.top)/(r.height+vh*.25)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))})});
+ /* stacking cards */
+ const cards=$$('.scard',app);
+ if(cards.length)fx.push(vh=>{if(innerWidth<=860)return;cards.forEach((c,i)=>{const nx=cards[i+1];let p=0;if(nx){const top=nx.getBoundingClientRect().top,st=110+(i+1)*18;p=Math.max(0,Math.min(1,(vh-top)/(vh-st)))}c.style.transform=`scale(${1-p*.06})`;c.querySelector('.shade').style.setProperty('--d',p*.35)})});
+ /* steps */
+ $$('.steps',app).forEach(st=>{const lis=$$('li',st);fx.push(vh=>{const r=st.getBoundingClientRect();const p=reduce?1:Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height+vh*.2)));st.style.setProperty('--p',p);lis.forEach((li,i)=>li.classList.toggle('on',p>=i/(lis.length-1)-.01))})});
+ /* parallax */
+ $$('[data-par]',app).forEach(im=>fx.push(vh=>{if(reduce)return;const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh)im.style.transform=`translateY(${(r.top/vh-.5)*-12}%)`}));
+ /* panels */
+ const pans=$$('.panel',app);pans.forEach(p=>p.addEventListener('mouseenter',()=>pans.forEach(q=>q.classList.toggle('on',q===p))));
+ /* rail */
+ const rail=$('#rail');if(rail)$$('[data-rail]',app).forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.rail*(rail.firstElementChild.offsetWidth+22),behavior:'smooth'})));
+ /* rose rings */
+ const big=$('#bigRose');
+ if(big){big.innerHTML=rose();const ringOn=c=>{big.classList.toggle('f',!!c);$$('svg>g',big).forEach(g=>g.classList.toggle('hl',g.classList.contains(c)));$$('.rings button',app).forEach(b=>b.classList.toggle('on',b.dataset.c===c))};
+  $$('.rings button',app).forEach(b=>{b.addEventListener('mouseenter',()=>ringOn(b.dataset.c));b.addEventListener('mouseleave',()=>ringOn(null));b.addEventListener('click',()=>ringOn(b.classList.contains('on')?null:b.dataset.c))})}
+ /* form */
+ const f=$('#form');if(f)f.addEventListener('submit',e=>{e.preventDefault();const n=$('#fn'),m=$('#fe');let ok=true;[[n,!n.value.trim()],[m,!/^\S+@\S+\.\S+$/.test(m.value)]].forEach(([el,b])=>{el.classList.toggle('bad',b);if(b)ok=false});if(!ok)return;$('#nm').textContent=n.value.trim().split(' ')[0];f.classList.add('sent')});
+ frame();
+}
+function count(el){const to=+el.dataset.count;if(reduce){el.textContent=to;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* global scroll */
+let lastY=0;
+function solidCheck(){const dark=!!app.querySelector('#hero,.phero');hd.classList.toggle('solid',scrollY>40||!dark||mega.classList.contains('open'))}
+function frame(){const y=scrollY,vh=innerHeight;solidCheck();
+ hd.classList.toggle('hide',y>lastY+3&&y>500&&!mega.classList.contains('open'));if(y<lastY-3)hd.classList.remove('hide');lastY=y;
+ fx.forEach(f=>f(vh))}
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{frame();tk=0})}},{passive:true});
+addEventListener('resize',frame);
+fill();route();
+}
+</script>
+</body>
+</html>
