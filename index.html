@@ -22,8 +22,11 @@ h2{font-size:clamp(36px,4.6vw,68px)}
 h3{font-size:clamp(21px,1.7vw,25px);letter-spacing:-.01em;line-height:1.2}
 p{margin:0 0 1em}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
-.sec{padding-block:clamp(80px,10vw,150px)}
+.sec{padding-block:clamp(52px,5.8vw,88px)}
+.phero+.sec{padding-top:clamp(40px,4.2vw,64px)}
+h1,h2,h3,.statement,blockquote{text-wrap:balance}p{text-wrap:pretty}.phero .lede{text-wrap:balance}
 .dark{background:var(--deep);color:#fff}
+.pale{background:var(--pale)}
 .kick{display:inline-flex;align-items:center;gap:12px;font:600 14px/1 var(--f);letter-spacing:.02em;color:var(--amber);margin-bottom:24px}
 .kick::before{content:"";width:30px;height:2px;background:var(--gold)}
 .dark .kick{color:var(--gold)}
@@ -98,10 +101,10 @@ p{margin:0 0 1em}
 #curtain.out{transform:translateY(-100%);transition:transform .7s var(--e)}
 
 /* headline word reveal */
-.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.rv .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--e);transition-delay:calc(var(--i)*55ms + .1s)}
+.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .08em .2em;margin:-.06em -.08em -.2em}
+.rv .w>span{display:inline-block;transform:translateY(130%);transition:transform 1s var(--e);transition-delay:calc(var(--i)*55ms + .1s)}
 .rv.on .w>span{transform:none}
-.up{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform 1s var(--e)}
+.up{opacity:0;transform:translateY(22px);transition:opacity .6s var(--e),transform .7s var(--e)}
 .up.on{opacity:1;transform:none}
 .zoom{overflow:hidden}
 .zoom img{transform:scale(1.18);transition:transform 1.8s var(--e)}
@@ -141,7 +144,7 @@ p{margin:0 0 1em}
 
 /* statement fill */
 .statement{font:600 clamp(30px,4.3vw,64px)/1.14 var(--f);letter-spacing:-.025em;max-width:22em}
-.statement span{opacity:.14;transition:opacity .25s}
+.statement span{opacity:.32;transition:opacity .25s}
 .statement span.lit{opacity:1}
 .statement span.g{color:var(--gold)}
 
@@ -155,7 +158,7 @@ p{margin:0 0 1em}
 @media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0;padding-left:0}}
 
 /* stacking services */
-.stackwrap{margin-top:70px;display:grid;gap:30px}
+.stackwrap{margin-top:44px;display:grid;gap:30px}
 .scard{position:sticky;top:calc(110px + var(--i)*18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(560px,72vh);border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;transform-origin:center top;box-shadow:0 -20px 50px -30px rgba(0,0,0,.5)}
 .scard .im{position:relative;overflow:hidden}
 .scard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
@@ -177,7 +180,7 @@ p{margin:0 0 1em}
 @media(max-width:860px){.scard{grid-template-columns:1fr;position:relative;top:auto}.scard .im{min-height:240px}}
 
 /* expanding panels */
-.panels{display:flex;gap:14px;height:560px;margin-top:60px}
+.panels{display:flex;gap:14px;height:560px;margin-top:42px}
 .panel{position:relative;flex:1;border-radius:var(--r);overflow:hidden;color:#fff;transition:flex 1s var(--e);cursor:pointer;display:block}
 .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
 .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,27,49,.1),rgba(17,27,49,.92))}
@@ -205,7 +208,7 @@ p{margin:0 0 1em}
 .navbtns button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .navbtns svg{width:22px;height:22px}
 .navbtns button:first-child svg{transform:scaleX(-1)}
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:50px;padding-bottom:16px;scrollbar-width:none}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:38px;padding-bottom:16px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .icard{flex:0 0 min(440px,82vw);scroll-snap-align:start;display:block}
 .icard .zoom{border-radius:var(--r);aspect-ratio:4/3;position:relative}
@@ -217,25 +220,28 @@ p{margin:0 0 1em}
 .icard p{color:var(--slate);margin:0}
 
 /* cta band */
+.ctasec{margin-top:clamp(52px,5.8vw,88px)}
+.sec:not(.dark):not(.pale)+.ctasec,.splits+.ctasec{margin-top:0}
 .ctaband{position:relative;overflow:hidden;color:#fff;border-radius:32px;margin-inline:var(--g)}
 .ctaband img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover}
 .ctaband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,49,.95),rgba(17,27,49,.4))}
-.ctaband .in{position:relative;z-index:1;padding:clamp(60px,9vw,130px) clamp(28px,6vw,90px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}
+.ctaband .in{position:relative;z-index:1;padding:clamp(48px,6.4vw,96px) clamp(28px,6vw,90px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}
 .ctaband h2{max-width:12em}
 
 /* page hero */
-.phero{position:relative;min-height:78svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.phero{position:relative;min-height:min(62svh,640px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.2s var(--e)}
 .phero.on>img{transform:scale(1)}
 .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,49,.92),rgba(17,27,49,.35)),linear-gradient(0deg,rgba(17,27,49,.8),transparent 50%)}
-.phero .wrap{position:relative;z-index:1;width:100%;padding-top:150px;padding-bottom:clamp(50px,7vw,90px)}
+.phero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:clamp(40px,4.6vw,66px)}
 .crumb{display:flex;gap:10px;font:500 14px/1 var(--f);color:rgba(255,255,255,.65);margin-bottom:26px;flex-wrap:wrap}
 .crumb a:hover{color:var(--gold)}
-.phero h1{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.035em;line-height:.98;max-width:12em}
-.phero p{max-width:36em;color:rgba(255,255,255,.82);margin:28px 0 0}
+.phero h1{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.035em;line-height:1.02;max-width:14em}
+.phero p{max-width:36em;color:rgba(255,255,255,.82);margin:22px 0 0}
 
 /* generic grids */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.splits{padding-block:clamp(14px,1.6vw,24px) clamp(22px,2.4vw,36px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .box{border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;background:#fff;transition:transform .5s var(--e),box-shadow .5s,border-color .5s;position:relative;overflow:hidden}
@@ -253,7 +259,8 @@ p{margin:0 0 1em}
 @media(max-width:600px){.g4,.g3{grid-template-columns:1fr}}
 
 /* steps */
-.steps{list-style:none;padding:0;margin:60px 0 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;position:relative}
+@media(min-width:981px){.g5{grid-template-columns:repeat(6,minmax(0,1fr))}.g5>*{grid-column:span 2}.g5>:nth-child(n+4){grid-column:span 3}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g2 .zoom{aspect-ratio:16/9}}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
 .dark .steps::before{background:rgba(255,255,255,.14)}
 .steps .fill{position:absolute;left:0;top:31px;height:2px;width:calc(var(--p,0)*100%);background:var(--gold)}
@@ -281,7 +288,7 @@ p{margin:0 0 1em}
 .faq details p{color:var(--slate);max-width:52em;padding-bottom:24px;margin:0}
 
 /* split rows */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center;padding-block:clamp(50px,6vw,90px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(30px,3.4vw,52px)}
 .split:nth-child(even) .imgr{order:2}
 .split .imgr{aspect-ratio:5/4}
 .split h2{font-size:clamp(32px,3.6vw,52px)}
@@ -342,8 +349,9 @@ a.tile:hover{background:#E9EBF0}
 /* jobs */
 
 /* footer */
-footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:clamp(80px,9vw,130px);position:relative;overflow:hidden}
-footer .top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:40px;padding-block:90px 50px}
+#app:has(>.pale:last-child)+footer{margin-top:0}
+footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:clamp(52px,5.8vw,88px);position:relative;overflow:hidden}
+footer .top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:40px;padding-block:clamp(52px,5vw,72px) 36px}
 footer .lg{width:180px;margin-bottom:24px}
 footer h4{color:#fff;font:600 16px/1 var(--f);letter-spacing:0;margin-bottom:20px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:15.5px}
@@ -467,8 +475,8 @@ function H(t){let i=0;return t.split(' ').map(w=>{const g=/\*/.test(w);w=w.repla
 const head=(k,h,p,dark)=>`<span class="kick up">${k}</span><h2 class="rv">${H(h)}</h2>${p?`<p class="lede mut up" style="margin-top:24px;max-width:34em">${p}</p>`:''}`;
 const steps=(arr,dark)=>`<ol class="steps" style="--n:${arr.length}"><span class="fill"></span>${arr.map(j=>`<li>${icb(j[0])}<span class="w">${j[1]}</span><h3>${j[2]}</h3><p class="mut">${j[3]}</p></li>`).join('')}</ol>`;
 const box=(a,cls='')=>`<article class="box up ${cls}">${icb(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></article>`;
-const cta=(h='We look after what you build.',img='corniche')=>`<section style="margin-top:clamp(70px,8vw,120px)"><div class="ctaband"><img data-par src="img/${img}.jpg" alt=""><div class="in"><div><span class="kick" style="color:var(--gold)">Speak to an adviser</span><h2 class="rv">${H(h)}</h2></div><a class="btn" href="#contact">Book a consultation ${AR}</a></div></div></section>`;
-const phero=(img,crumb,h,p)=>`<section class="phero"><img src="img/${img}.jpg" alt=""><div class="wrap"><div class="crumb"><a href="#home">Home</a>${crumb.map(c=>`<span>/</span>${c[1]?`<a href="#${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join('')}</div><h1 class="rv">${H(h)}</h1>${p?`<p class="lede up">${p}</p>`:''}</div></section>`;
+const cta=(h='We look after what you build.',img='corniche')=>`<section class="ctasec"><div class="ctaband"><img data-par src="img/${img}.jpg" alt=""><div class="in"><div><span class="kick" style="color:var(--gold)">Speak to an adviser</span><h2 class="rv">${H(h)}</h2></div><a class="btn" href="#contact">Book a consultation ${AR}</a></div></div></section>`;
+const phero=(img,crumb,h,p)=>`<section class="phero"><img src="img/${img}.jpg" alt=""${/^(team|meeting|advice|pro|signing)$/.test(img)?' style="object-position:50% 18%"':''}><div class="wrap"><div class="crumb"><a href="#home">Home</a>${crumb.map(c=>`<span>/</span>${c[1]?`<a href="#${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join('')}</div><h1 class="rv">${H(h)}</h1>${p?`<p class="lede up">${p}</p>`:''}</div></section>`;
 
 /* ---------- views ---------- */
 const V_={};
@@ -514,39 +522,39 @@ V_.home=()=>`
 
 <section class="sec"><div class="wrap">
  <div class="ihead"><div>${head('Insights','Guides for doing business *in* *Qatar.*')}</div><div class="navbtns"><button data-rail="-1" aria-label="Previous">${ic('arrow')}</button><button data-rail="1" aria-label="Next">${ic('arrow')}</button></div></div>
- <div class="rail" id="rail">${[...IN,...IN.slice(0,1)].map((a,k)=>k<IN.length?`<a class="icard" href="#insight-${a.s}" data-cur><div class="zoom"><img src="img/${a.img}.jpg" alt="" loading="lazy"><span class="tg">${a.t}</span></div><h3>${a.h}</h3><p>${a.d}</p></a>`:`<a class="icard" href="#careers" data-cur><div class="zoom"><img src="img/team.jpg" alt="" loading="lazy"><span class="tg">Careers</span></div><h3>Join a team that keeps its word</h3><p>See open roles in Doha.</p></a>`).join('')}</div>
+ <div class="rail" id="rail">${[...IN,...IN.slice(0,1)].map((a,k)=>k<IN.length?`<a class="icard" href="#insight-${a.s}" data-cur><div class="zoom"><img src="img/${a.img}.jpg" alt="" loading="lazy"><span class="tg">${a.t}</span></div><h3>${a.h}</h3><p>${a.d}</p></a>`:`<a class="icard" href="#careers" data-cur><div class="zoom"><img src="img/team.jpg" alt="" loading="lazy"><span class="tg">Careers</span></div><h3>Join a team that keeps its word</h3><p>Send us your CV.</p></a>`).join('')}</div>
 </div></section>
 ${cta()}`;
 
 V_.services=()=>`${phero('lattice-towers',[['Services']],'Everything your company needs, *under* *one* *roof.*','Six services, delivered by one team in Doha and coordinated by a single named adviser who knows your file.')}
 <section class="sec"><div class="wrap"><div class="g3">${S.map(s=>`<a class="box up" href="#service-${s.s}">${icb(s.i)}<h3>${s.n}</h3><p style="color:var(--amber);font-weight:500;margin-bottom:12px">${s.m}</p><p>${s.intro}</p><span class="arrowlink" style="margin-top:22px">Discover ${AR}</span></a>`).join('')}</div></div></section>
-<section class="sec dark"><div class="wrap two"><div>${head('Why one adviser','One person, *every* *service.*','Most clients need more than one service: a company, then visas, then renewals. With us they never start again with a stranger. Your adviser coordinates every team and answers for all of it.')}<div class="up" style="margin-top:34px"><a class="btn" href="#approach">How we work ${AR}</a></div></div><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/advice.jpg" alt="An adviser reviewing documents with a client" loading="lazy"></div></div></section>
+<section class="sec dark"><div class="wrap two"><div>${head('Why one adviser','One person, *every* *service.*','Most clients need more than one service: a company, then visas, then renewals. With us they never start again with a stranger. Your adviser coordinates every team and answers for all of it.')}<div class="up" style="margin-top:34px"><a class="btn" href="#approach">How we work ${AR}</a></div></div><div class="imgr zoom up" style="aspect-ratio:1/1"><img src="img/advice.jpg" alt="An adviser reviewing documents with a client" loading="lazy"></div></div></section>
 ${cta()}`;
 
 V_.service=s=>{const k=S.indexOf(s);const nx=S[(k+1)%6];return `${phero(s.img,[['Services','services'],[s.n]],s.n.replace(/(\S+)$/,'*$1*'),s.intro)}
 <section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Overview',s.m)}</div><div class="up"><p class="lede mut">${s.intro}</p><p class="mut">Your named adviser leads the work and keeps you informed every week, with every step, document and fee agreed in writing before we begin.</p><div style="margin-top:28px"><a class="btn navy" href="#contact">Talk to an adviser ${AR}</a></div></div></div></section>
-<section class="sec" style="background:var(--pale)"><div class="wrap">${head('What’s included','Everything we *handle* *for* *you.*')}<div class="g3" style="margin-top:56px">${s.inc.map(x=>box(x)).join('')}</div></div></section>
+<section class="sec pale"><div class="wrap">${head('What’s included','Everything we *handle* *for* *you.*')}<div class="g3" style="margin-top:40px">${s.inc.map(x=>box(x)).join('')}</div></div></section>
 <section class="sec dark"><div class="wrap">${head('How it works','Four steps, *all* *in* *writing.*')}${steps([['chat','Step 1','We listen','One conversation about what you need. You meet your named adviser.'],['document','Step 2','Your plan in writing','Steps, documents, dates and the full fee, agreed before we start.'],['stamp','Step 3','We do the work','Filings, visits and follow-up, with a weekly update until it is done.'],['check','Step 4','We stay','Renewals and changes handled as your company grows.']])}</div></section>
 <section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Questions','What clients *ask* *us.*')}</div><div class="faq up">${s.faq.map(f=>`<details><summary>${f[0]}<i></i></summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
 <section class="wrap"><a class="split up" href="#service-${nx.s}" style="padding:0;display:grid;border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;gap:0" data-cur><div class="imgr" style="border-radius:0;aspect-ratio:16/9"><img src="img/${nx.img}.jpg" alt="" loading="lazy"></div><div style="padding:clamp(28px,4vw,56px)"><span class="kick" style="color:var(--gold)">Next service</span><h2 style="font-size:clamp(30px,3.4vw,50px)">${nx.n}</h2><p style="color:rgba(255,255,255,.75);margin:14px 0 26px">${nx.m}</p><span class="arrowlink" style="color:#fff">Discover ${AR}</span></div></a></section>
 ${cta()}`};
 
 V_.clients=()=>`${phero('towers',[['Who we serve']],'Four kinds of clients, one standard of *care.*','Different starting points, the same promise: one named adviser, a written timeline, weekly updates and fees agreed in writing.')}
-<section class="wrap">${W.map(w=>`<div class="split" id="c-${w.s}"><div class="imgr zoom up"><img src="img/${w.img}.jpg" alt="" loading="lazy"></div><div>${icb(w.i)}<span class="kick up" style="display:flex;margin-top:26px">${w.h}</span><h2 class="rv">${H(w.l)}</h2><p class="lede mut up" style="margin-top:20px">${w.p}</p><div class="chips up">${w.sv.map(j=>`<a class="chip" href="#service-${S[j].s}">${icb(S[j].i)}${S[j].n}</a>`).join('')}</div></div></div>`).join('')}</section>
+<section class="wrap splits">${W.map(w=>`<div class="split" id="c-${w.s}"><div class="imgr zoom up"><img src="img/${w.img}.jpg" alt="" loading="lazy"></div><div>${icb(w.i)}<span class="kick up" style="display:flex;margin-top:26px">${w.h}</span><h2 class="rv">${H(w.l)}</h2><p class="lede mut up" style="margin-top:20px">${w.p}</p><div class="chips up">${w.sv.map(j=>`<a class="chip" href="#service-${S[j].s}">${icb(S[j].i)}${S[j].n}</a>`).join('')}</div></div></div>`).join('')}</section>
 ${cta()}`;
 
 V_.approach=()=>`${phero('meeting',[['How we work']],'What we promise, we *put* *in* *writing.*','A clear process, four written promises and one adviser who answers for all of it.')}
-<section class="sec"><div class="wrap">${head('Our promises','Four promises, *kept* *in* *writing.*')}<div class="g4" style="margin-top:56px">${PR.map(p=>box(p)).join('')}</div></div></section>
+<section class="sec"><div class="wrap">${head('Our promises','Four promises, *kept* *in* *writing.*')}<div class="g4" style="margin-top:40px">${PR.map(p=>box(p)).join('')}</div></div></section>
 <section class="sec dark"><div class="wrap">${head('The first 90 days','From first idea to *open* *door.*','A typical new company setup, step by step.')}${steps(J)}<p class="mut" style="font-size:14px;margin-top:40px">Illustrative. Government timings vary; your written timeline sets the real dates.</p></div></section>
-<section class="sec"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/letter.jpg" alt="A fountain pen resting on a handwritten page" loading="lazy"></div><div>${head('Every week','You never have to *chase* *us.*','Every week until your file is closed, your adviser sends a short written update: what moved, what is next and anything we need from you. Even when nothing has moved, you hear from us.')}<ul class="up" style="list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px">${['What moved this week','What happens next, and when','Anything we need from you'].map(t=>`<li style="display:flex;gap:14px;align-items:center;font-weight:500"><span class="ic" style="width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--deep)">${ic('check')}</span>${t}</li>`).join('')}</ul></div></div></section>
+<section class="sec"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:1/1"><img src="img/letter.jpg" alt="A fountain pen resting on a handwritten page" loading="lazy"></div><div>${head('Every week','You never have to *chase* *us.*','Every week until your file is closed, your adviser sends a short written update: what moved, what is next and anything we need from you. Even when nothing has moved, you hear from us.')}<ul class="up" style="list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px">${['What moved this week','What happens next, and when','Anything we need from you'].map(t=>`<li style="display:flex;gap:14px;align-items:center;font-weight:500"><span class="ic" style="width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--deep)">${ic('check')}</span>${t}</li>`).join('')}</ul></div></div></section>
 ${cta()}`;
 
 V_.about=()=>`${phero('lobby',[['About us']],'Before it was a company, it was *a* *name.*','The story behind Hayat Group, and the promise that comes with it.')}
 <section class="sec"><div class="wrap"><span class="kick up">Our story</span><p class="statement" data-fill>${'When our founder set out to build a business in Doha, she could have chosen any name. She crossed out the usual ones and wrote her daughter’s name instead: ~Hayat. In Arabic it means ~life.'.split(' ').map(w=>w[0]==='~'?`<span class="g">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ')}</p></div></section>
-<section class="sec dark"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:4/5"><img src="img/family.jpg" alt="A mother and her young daughter walking hand in hand" loading="lazy"></div><div><span class="kick up">A note from our founder</span><blockquote class="rv" style="margin:0;font:600 clamp(28px,3vw,44px)/1.15 var(--f);letter-spacing:-.02em">${H('“You don’t put your child’s name on something you are prepared to treat *carelessly.*”')}</blockquote><div class="up" style="margin-top:34px;color:rgba(255,255,255,.75)"><p>When you open a company, you trust someone with more than paperwork. You trust them with your savings, your plans and, often, your family’s next few years.</p><p>I put my daughter’s name on this company so that none of us would ever forget that. Every file that comes through our door is somebody’s hope. We will look after yours.</p><p style="color:var(--gold);font-weight:600;margin-top:24px">Founder, Hayat Group</p></div></div></div></section>
+<section class="sec dark"><div class="wrap two"><div class="imgr zoom up" style="aspect-ratio:1/1"><img src="img/family.jpg" alt="A mother and her young daughter walking hand in hand" loading="lazy"></div><div><span class="kick up">A note from our founder</span><blockquote class="rv" style="margin:0;font:600 clamp(28px,3vw,44px)/1.15 var(--f);letter-spacing:-.02em">${H('“You don’t put your child’s name on something you are prepared to treat *carelessly.*”')}</blockquote><div class="up" style="margin-top:34px;color:rgba(255,255,255,.75)"><p>When you open a company, you trust someone with more than paperwork. You trust them with your savings, your plans and, often, your family’s next few years.</p><p>I put my daughter’s name on this company so that none of us would ever forget that. Every file that comes through our door is somebody’s hope. We will look after yours.</p><p style="color:var(--gold);font-weight:600;margin-top:24px">Founder, Hayat Group</p></div></div></div></section>
 <section class="sec"><div class="wrap two"><div>${head('The word for life','Hayat means *life.*','In Arabic, hayat is the first breath, the first step, everything that grows. Every company we help to open is a life of its own: somebody’s idea, savings and courage, given a name and a place in the world.')}</div><div class="up" style="text-align:center"><p lang="ar" style="font:700 clamp(110px,16vw,230px)/1 var(--ar);color:var(--gold);margin:0">حياة</p><p class="mut" style="font-weight:500">Hayat · Life</p></div></div></section>
 <section class="sec dark"><div class="wrap two"><div class="rosebox rose bloom" id="bigRose" role="img" aria-label="The Hayat rose: eighteen petals in three rings"></div><div>${head('Our symbol','What the desert makes *beautiful.*','The desert rose is not a flower at all. It is sand and minerals that, over years of wind and water, gather into petals of stone. Our rose opens from the centre in three rings. Choose one.')}<ul class="rings up">${R.map(r=>`<li><button data-c="${r.c}"><span class="dot" style="background:${r.col}"></span><span><b>${r.h}</b><small>${r.p}</small></span></button></li>`).join('')}</ul></div></div></section>
-<section class="sec"><div class="wrap">${head('Our values','Five values in *every* *file.*')}<div class="g3" style="margin-top:56px">${V.map(v=>box(v)).join('')}</div></div></section>
+<section class="sec"><div class="wrap">${head('Our values','Five values in *every* *file.*')}<div class="g3 g5" style="margin-top:40px">${V.map(v=>box(v)).join('')}</div></div></section>
 ${cta()}`;
 
 V_.insights=()=>`${phero('advice',[['Insights']],'Guides for doing business *in* *Qatar.*','Practical notes from our advisers on setting up, moving and staying compliant.')}
@@ -554,11 +562,11 @@ V_.insights=()=>`${phero('advice',[['Insights']],'Guides for doing business *in*
 
 V_.insight=a=>`${phero(a.img,[['Insights','insights'],[a.t]],a.h,a.d)}
 <section class="sec"><div class="wrap"><article class="article">${a.b.map(x=>`<h2 class="rv">${H(x[0])}</h2><p class="up">${x[1]}</p>`).join('')}<p class="note">General guidance only. Rules and timings change; your adviser confirms what applies to your case.</p></article></div></section>
-<section class="wrap"><div class="g3">${IN.filter(x=>x!==a).map(x=>`<a class="icard up" href="#insight-${x.s}" data-cur><div class="zoom"><img src="img/${x.img}.jpg" alt="" loading="lazy"><span class="tg">${x.t}</span></div><h3>${x.h}</h3></a>`).join('')}</div></section>${cta()}`;
+<section class="wrap"><h2 style="font-size:clamp(26px,2.6vw,36px);margin-bottom:28px">Keep reading</h2><div class="g3 g2">${IN.filter(x=>x!==a).map(x=>`<a class="icard up" href="#insight-${x.s}" data-cur><div class="zoom"><img src="img/${x.img}.jpg" alt="" loading="lazy"><span class="tg">${x.t}</span></div><h3>${x.h}</h3></a>`).join('')}</div></section>${cta()}`;
 
 V_.careers=()=>`${phero('team',[['Careers']],'Join a team that *keeps* *its* *word.*','We hire people who answer the phone, follow the file through and care how it turns out.')}
 <section class="sec"><div class="wrap two"><div>${head('Life at Hayat','Work that changes *somebody’s* *year.*','Every file we close is a company that opens, a family that arrives or a business that keeps running. Our team sees the difference it makes, week after week.')}</div><div class="imgr zoom up" style="aspect-ratio:4/3"><img src="img/portrait.jpg" alt="A smiling professional in an office" loading="lazy"></div></div></section>
-<section class="sec" style="background:var(--pale)"><div class="wrap two"><div>${head('Careers','Apply for a *career.*','Send us your CV with a short note about the work you do best.')}</div><div class="up" style="display:grid;gap:24px;justify-items:start"><a class="tile" style="background:#fff;width:100%" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">${icb('mail')}<span><small>Send your CV to</small><b>recruitment@hayatgroup.qa</b></span></a><a class="btn navy" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">Apply now ${AR}</a></div></div></section>${cta('Ready to look after what others build?','skyline')}`;
+<section class="sec pale"><div class="wrap two"><div>${head('Careers','Apply for a *career.*','Send us your CV with a short note about the work you do best.')}</div><div class="up" style="display:grid;gap:24px;justify-items:start"><a class="tile" style="background:#fff;width:100%" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">${icb('mail')}<span><small>Send your CV to</small><b>recruitment@hayatgroup.qa</b></span></a><a class="btn navy" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">Apply now ${AR}</a></div></div></section>`;
 
 V_.contact=()=>`${phero('lobby',[['Contact']],'Tell us what *you* *are* *building.*','One conversation is enough to start. Within three days you will have your plan, the documents we need and the full fee, in writing.')}
 <section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Get in touch','We reply within *one* *working* *day.*')}<div class="up" style="display:grid;gap:12px;margin-top:36px">
@@ -625,7 +633,7 @@ addEventListener('hashchange',route);
 /* per-view behaviour */
 function bind(){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
-   if(e.target.dataset.count)count(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});obs.push(io);
+   if(e.target.dataset.count)count(e.target)}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});obs.push(io);
  $$('.rv,.up,.zoom,.phero,.bloom,[data-count]',app).forEach(el=>{if(!el.closest('.slide'))io.observe(el)});
  const ph=app.querySelector('.phero');if(ph)requestAnimationFrame(()=>{ph.classList.add('on');ph.querySelectorAll('.rv,.up').forEach(x=>x.classList.add('on'))});
  /* hero carousel */
@@ -639,7 +647,7 @@ function bind(){
   tb.forEach(b=>b.addEventListener('click',()=>{t0=Date.now();show(+b.dataset.k)}));
  }
  /* statement fill */
- $$('[data-fill]',app).forEach(el=>{const ws=$$('span',el);fx.push(vh=>{const r=el.getBoundingClientRect();const p=reduce?1:Math.max(0,Math.min(1,(vh*.82-r.top)/(r.height+vh*.25)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))})});
+ $$('[data-fill]',app).forEach(el=>{const ws=$$('span',el);fx.push(vh=>{const r=el.getBoundingClientRect();const p=reduce?1:Math.max(0,Math.min(1,(vh*.95-r.top)/(r.height+vh*.12)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))})});
  /* stacking cards */
  const cards=$$('.scard',app);
  if(cards.length)fx.push(vh=>{if(innerWidth<=860)return;cards.forEach((c,i)=>{const nx=cards[i+1];let p=0;if(nx){const top=nx.getBoundingClientRect().top,st=110+(i+1)*18;p=Math.max(0,Math.min(1,(vh-top)/(vh-st)))}c.style.transform=`scale(${1-p*.06})`;c.querySelector('.shade').style.setProperty('--d',p*.35)})});
