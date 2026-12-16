@@ -340,9 +340,6 @@ a.tile:hover{background:#E9EBF0}
 .note{font-size:14.5px;color:var(--slate);background:var(--pale);border-radius:16px;padding:16px 20px;margin-top:40px}
 
 /* jobs */
-.job{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
-.job h3{transition:color .3s}.job:hover h3{color:var(--amber)}
-@media(max-width:700px){.job{grid-template-columns:1fr}}
 
 /* footer */
 footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:clamp(80px,9vw,130px);position:relative;overflow:hidden}
@@ -399,7 +396,7 @@ footer .ar{font:500 22px/1.4 var(--ar);color:var(--gold);margin-top:14px}
   <div><h4>Contact</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=25.2635104,51.5417564" target="_blank" rel="noopener">Building 194, Zone 26,<br>Street 230, 1st Floor,<br>Office 107, C Ring Road,<br>Doha, Qatar</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=25.2635104,51.5417564" target="_blank" rel="noopener" style="color:var(--gold)">View on Google Maps</a></li><li><a href="tel:+97477709548">+974 7770 9548</a></li><li><a href="https://wa.me/97477709548" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@hayatgroup.qa">info@hayatgroup.qa</a></li><li>Sunday to Thursday, 8:00 to 17:00</li></ul></div>
  </div>
  <div class="big" aria-hidden="true">Hayat Group</div>
- <div class="wrap base"><span>© 2026 Hayat Group. All rights reserved.</span><span>Sample roles shown until launch.</span></div>
+ <div class="wrap base"><span>© 2026 Hayat Group. All rights reserved.</span></div>
 </footer>
 
 <script>
@@ -459,7 +456,6 @@ const IN=[
  {s:'renewals-calendar',img:'desk',t:'Briefing',h:'The renewals calendar: what lapses, and when to act',d:'Licences, cards and permits each have their own clock.',
   b:[['Every document has its own expiry','Commercial Registration, trade licence, establishment card and each employee’s residence permit all run on separate dates. Missing one can hold up the others.'],['Act before, not on, the due date','Renewals often need supporting documents that are themselves current. Starting early leaves room for the unexpected.'],['Keep one calendar','We keep every client’s dates in one compliance calendar and start each renewal well before it falls due.']]}
 ];
-const JOBS=[['Business Setup Adviser','Client services','Full time · Doha'],['PRO Officer','Government services','Full time · Doha'],['Legal Translator (Arabic–English)','Corporate support','Full time · Doha'],['Client Coordinator','Operations','Full time · Doha']];
 const R=[{c:'ri',col:'#D9A052',h:'The heart',p:'The founder, and the name she gave.'},{c:'rm',col:'#EBCB8F',h:'The second ring',p:'The business she built around it.'},{c:'ro',col:'#F2D594',h:'The outer ring',p:'The people it serves, ring by ring.'}];
 
 let rid=0;
@@ -562,7 +558,7 @@ V_.insight=a=>`${phero(a.img,[['Insights','insights'],[a.t]],a.h,a.d)}
 
 V_.careers=()=>`${phero('team',[['Careers']],'Join a team that *keeps* *its* *word.*','We hire people who answer the phone, follow the file through and care how it turns out.')}
 <section class="sec"><div class="wrap two"><div>${head('Life at Hayat','Work that changes *somebody’s* *year.*','Every file we close is a company that opens, a family that arrives or a business that keeps running. Our team sees the difference it makes, week after week.')}</div><div class="imgr zoom up" style="aspect-ratio:4/3"><img src="img/portrait.jpg" alt="A smiling professional in an office" loading="lazy"></div></div></section>
-<section class="sec" style="background:var(--pale)"><div class="wrap">${head('Open roles','Current *opportunities.*')}<div style="margin-top:40px;border-top:1px solid var(--line)">${JOBS.map(j=>`<a class="job up" href="#contact"><h3>${j[0]}</h3><span class="mut">${j[1]} · ${j[2]}</span><span class="arrowlink">Apply ${AR}</span></a>`).join('')}</div><p class="mut" style="font-size:14px;margin-top:20px">Sample roles shown until launch.</p></div></section>${cta('Ready to look after what others build?','skyline')}`;
+<section class="sec" style="background:var(--pale)"><div class="wrap two"><div>${head('Careers','Apply for a *career.*','Send us your CV with a short note about the work you do best.')}</div><div class="up" style="display:grid;gap:24px;justify-items:start"><a class="tile" style="background:#fff;width:100%" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">${icb('mail')}<span><small>Send your CV to</small><b>recruitment@hayatgroup.qa</b></span></a><a class="btn navy" href="mailto:recruitment@hayatgroup.qa?subject=Career%20application">Apply now ${AR}</a></div></div></section>${cta('Ready to look after what others build?','skyline')}`;
 
 V_.contact=()=>`${phero('lobby',[['Contact']],'Tell us what *you* *are* *building.*','One conversation is enough to start. Within three days you will have your plan, the documents we need and the full fee, in writing.')}
 <section class="sec"><div class="wrap two" style="align-items:start"><div>${head('Get in touch','We reply within *one* *working* *day.*')}<div class="up" style="display:grid;gap:12px;margin-top:36px">
